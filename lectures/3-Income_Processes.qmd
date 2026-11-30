@@ -337,7 +337,7 @@ b) How can we estimate this model?
 
 ## What Can Cross-Sections Tell Us? {.smaller}
 
-Suppose log earnings at age $a$ follow a random walk plus a transitory shock (RIP):
+Suppose log earnings at age $a$ follow a random walk plus a transitory shock:
 $$ y_{ia} = \alpha_i + p_{ia} + \varepsilon_{ia},\qquad p_{ia} = p_{i,a-1} + \eta_{ia},\quad p_{i,a_0} = 0 $$
 
 :::{.incremental}
@@ -447,26 +447,36 @@ end
 
 - Read off the slope as $\hat{\sigma}^2_{\eta}$: roughly 0.004 to 0.006 per year, depending on the controls
 - Note the steep rise after age 55 in the plot: likely selection (partial retirement, part-year work), which is why we stop at 55
-- Compare: @Meghir2004 estimate about 0.03 from PSID **panel** data on growth rates
+- Later in this lecture we will see estimates from **panel** data on earnings growth that are several times larger
 
 ## What Can (and Can't) This Identify? {.smaller}
 
 :::{.incremental}
 - **Time vs cohort effects**: we cannot control for both, since age = year − cohort (the rank condition from Lecture 1)
   - With year effects, rising inequality over time is *not* attributed to age; with cohort effects, it is
-- **HIP also fans out**: under HIP, $\text{var}(y_{ia}) = \sigma^2_{\alpha} + 2\sigma_{\alpha\kappa}(a-a_0) + \sigma^2_{\kappa}(a-a_0)^2 + \text{var}(u_{ia})$, which rises with age with no risk at all
-- **Shape**: an AR(1) with $\rho<1$ makes the profile concave (it levels off); HIP makes it convex. Time effects and selection can blur both
+- **Other models also fan out**: a rising variance tells us inequality grows with age, not *why*. Persistent shocks are one explanation; predictable differences across people are another (see the exercise below)
+- **Shape**: an AR(1) with $\rho<1$ makes the profile concave (it levels off). Time effects and selection can blur the shape
 - **Selection and hours**: who works, and how much, changes with age (e.g. near retirement), so annual earnings mix wage shocks with hours and employment shocks
-- So the slope measures $\sigma^2_{\eta}$ only if we rule out HIP and selection and pick the right time/cohort restriction. To do better we need **panel data** on growth rates (next sections)
+- So the slope measures $\sigma^2_{\eta}$ only if we rule out other sources of fanning out and selection, and pick the right time/cohort restriction. To do better we need **panel data** (next sections)
 :::
 
 ## Exercise: What Do You Think?
 
 :::{.incremental}
-1. Why might the cross-sectional estimate of $\sigma^2_{\eta}$ be smaller than the panel estimate from @Meghir2004? (Think about the sample, measurement error, and the definition of earnings.)
-2. Repeat the analysis with log **hourly wages** (as in Lecture 1). Is the slope larger or smaller? What does that suggest about the role of hours and employment?
-3. If you only had this plot, could you tell the RIP and HIP models apart? What feature of the shape would help?
+1. Repeat the analysis with log **hourly wages** (as in Lecture 1). Is the slope larger or smaller? What does that suggest about the role of hours and employment?
+2. Panel estimates of $\sigma^2_{\eta}$ turn out to be several times larger than this one. What features of the sample, measurement error, or the definition of earnings could explain the gap?
 :::
+
+## Exercise: Different Growth Rates {.smaller}
+
+Suppose there are **no** permanent shocks, but people differ in how fast their earnings grow:
+$$ y_{ia} = \alpha_i + \kappa_i (a - a_0) + \varepsilon_{ia} $$
+where $(\alpha_i,\kappa_i)$ are fixed at labor-market entry, with variances $\sigma^2_{\alpha}$, $\sigma^2_{\kappa}$ and covariance $\sigma_{\alpha\kappa}$, and $\varepsilon_{ia}$ is i.i.d. with variance $\sigma^2_{\varepsilon}$.
+
+a) Derive $\text{var}(y_{ia})$. How does it change with age?
+b) With only repeated cross-sections, could you tell this model apart from the random walk model above? What feature of the age profile might help, and why might that be unreliable in practice?
+c) Now suppose you follow the same people over time. Let $g_{ia} = y_{ia} - y_{i,a-1}$. Compute $\text{cov}(g_{ia}, g_{i,a-j})$ for $j \geq 2$ under each model.
+d) Why would it matter for policy which model is right? (Recall insurance vs redistribution from Lecture 2.)
 
 # Heterogeneous Income Profiles (HIP)
 
@@ -481,6 +491,7 @@ $$y_{it} = \alpha_i + \kappa_i \cdot t + u_{it}$$
 - $\kappa_i$: individual-specific **growth rate**, variance $\sigma^2_{\kappa}$
 - $u_{it} = \xi_{it} + \varepsilon_{it}$: stochastic part, with $\xi_{it} = \rho\xi_{it-1} + \eta_{it}$ (an AR(1)) plus a transitory shock
 - Key idea: inequality grows because some people have steeper earnings profiles, not only because shocks pile up
+- This is the model from the "Different Growth Rates" exercise, plus a persistent shock
 - RIP ("restricted income profiles") is the special case $\sigma^2_{\kappa} = 0$, usually with $\rho\approx 1$
 :::
 
