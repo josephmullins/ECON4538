@@ -3,119 +3,11 @@ title: "Practice Exercises"
 bibliography: reading_list.bib
 ---
 
-## Problem 1: Income Process Identification
+Notation: throughout, $\mathbb{V}(x)$ is the variance of $x$ and $\mathbb{C}(x,y)$ is the covariance of $x$ and $y$.
 
-Consider the income process:
+# Insurance and Redistribution
 
-$$y_{it} = \alpha_i + \xi_{it} + \varepsilon_{it}$$
-
-where $\xi_{it} = \rho \xi_{it-1} + \eta_{it}$ and $\eta_{it}, \varepsilon_{it}$ are iid with $\mathbb{V}[\alpha_i] = \sigma_\alpha^2$, $\mathbb{V}[\eta_{it}] = \sigma_\eta^2$, $\mathbb{V}[\varepsilon_{it}] = \sigma_{\varepsilon,t}^2$.
-
-Use population moments to argue that the parameters $\sigma_\alpha^2, \rho, \sigma_\eta^2, \sigma_{\varepsilon,t}^2$ can be identified with panel data. Note that $\sigma^2_{\varepsilon,t}$ is specific to the age $t$.
-
-::: {.callout-note collapse="true"}
-## Solution
-
-**Variance of income:**
-
-$$\mathbb{V}[y_{it}] = \sigma_\alpha^2 + \mathbb{V}(\xi_{it}) + \sigma_{\varepsilon,t}^2$$
-
-$$\mathbb{V}[y_{it+1}] = \sigma_\alpha^2 + \underbrace{\rho^2 \mathbb{V}(\xi_{it}) + \sigma_\eta^2}_{\mathbb{V}(\xi_{it+1})} + \sigma_{\varepsilon,t+1}^2$$
-
-**Covariances:**
-
-$$\mathcal{C}(y_{it}, y_{it+1}) = \sigma_\alpha^2 + \rho \mathbb{V}(\xi_{it})$$
-
-$$\mathcal{C}(y_{it}, y_{it+2}) = \sigma_\alpha^2 + \rho^2 \mathbb{V}(\xi_{it})$$
-
-$$\mathcal{C}(y_{it}, y_{it+3}) = \sigma_\alpha^2 + \rho^3 \mathbb{V}(\xi_{it})$$
-
-**Identification:**
-
-$$\rho = \frac{\mathcal{C}(y_{it}, y_{it+3}) - \mathcal{C}(y_{it}, y_{it+2})}{\mathcal{C}(y_{it}, y_{it+2}) - \mathcal{C}(y_{it}, y_{it+1})} = \frac{(\rho^3 - \rho^2) \mathbb{V}(\xi_{it})}{(\rho^2 - \rho) \mathbb{V}(\xi_{it})}$$
-
-$$\mathbb{V}(\xi_{it}) = \frac{\mathcal{C}(y_{it}, y_{it+2}) - \mathcal{C}(y_{it}, y_{it+1})}{\rho^2 - \rho}$$
-
-$$\sigma_\alpha^2 = \mathcal{C}(y_{it}, y_{it+1}) - \rho \mathbb{V}(\xi_{it})$$
-
-$$\sigma_{\varepsilon,t}^2 = \mathbb{V}[y_{it}] - \sigma_\alpha^2 - \mathbb{V}(\xi_{it}) \quad \text{for each } t$$
-
-Repeating the steps above starting from age $t+1$ (using $\mathcal{C}(y_{it+1},y_{it+2})$, $\mathcal{C}(y_{it+1},y_{it+3})$) identifies $\mathbb{V}(\xi_{it+1})$, and hence $\sigma^2_{\varepsilon,t+1}$. Since $\mathbb{V}(\xi_{it+1}) = \rho^2\mathbb{V}(\xi_{it}) + \sigma^2_{\eta}$:
-
-$$\sigma_\eta^2 = \mathbb{V}(\xi_{it+1}) - \rho^2 \mathbb{V}(\xi_{it}) = \mathbb{V}[y_{it+1}] - \sigma_\alpha^2 - \rho^2 \mathbb{V}(\xi_{it}) - \sigma_{\varepsilon,t+1}^2$$
-
-Done.
-:::
-
----
-
-## Problem 2: Estimating Variance from Data
-
-Now suppose you are using the above identification arguments to get estimates of the income process from Question 1. As part of this you would like to estimate $\mathbb{V}[y_{it}]$ for each age $t$ in the data (variable name `AGE`). Write the missing line of code below.
-
-```julia
-var_ests = @chain data begin
-    # missing line!
-    @combine :vary_t = var(:log_income)
-end
-```
-
-::: {.callout-note collapse="true"}
-## Solution
-
-```julia
-var_ests = @chain data begin
-    groupby(:AGE)
-    @combine :vary_t = var(:log_income)
-end
-```
-:::
-
----
-
-## Problem 3: Income Process Identification
-
-Consider the income process:
-
-$$y_{it} = \alpha_i + \xi_{it} + \varepsilon_{it} + \theta \varepsilon_{i,t-1}$$
-
-where $\xi_{it} = \rho \xi_{it-1} + \eta_{it}$, and $(\eta_{it}, \varepsilon_{it})$ are iid with $\mathbb{V}[\alpha_i] = \sigma_\alpha^2$, $\mathbb{V}[\varepsilon_{it}] = \sigma_{\varepsilon}^2$, $\mathbb{V}[\eta_{it}] = \sigma_\eta^2$.
-
-Use population moments to identify the parameters of the income process.
-
-::: {.callout-note collapse="true"}
-## Solution
-
-**Variance of income:**
-
-$$\mathbb{V}[y_{it}] = \sigma_\alpha^2 + \mathbb{V}(\xi_{it}) + (1+\theta^2) \sigma_{\varepsilon}^2$$
-
-$$\mathcal{C}(y_{it}, y_{it+1}) = C_1 = \sigma_\alpha^2 + \rho \mathbb{V}(\xi_{it}) + \theta \sigma_{\varepsilon}^2$$
-
-$$\mathcal{C}(y_{it}, y_{it+2}) = C_2 = \sigma_\alpha^2 + \rho^2 \mathbb{V}(\xi_{it})$$
-
-$$\mathcal{C}(y_{it}, y_{it+s}) = C_s = \sigma_\alpha^2 + \rho^s \mathbb{V}(\xi_{it}) \quad \forall \, s > 1$$
-
-**Identification:**
-
-$$\rho = \frac{C_4 - C_3}{C_3 - C_2} = \frac{\rho^4 - \rho^3}{\rho^3 - \rho^2}$$
-
-$$\mathbb{V}(\xi_{it}) = \frac{C_3 - C_2}{\rho^3 - \rho^2}, \quad \sigma_\alpha^2 = C_2 - \rho^2 \mathbb{V}(\xi_{it})$$
-
-$$\frac{(1+\theta^2)}{\theta} = \frac{\mathbb{V}(y_{it}) - \sigma_\alpha^2 - \mathbb{V}(\xi_{it})}{C_1 - \sigma_\alpha^2 - \rho \mathbb{V}(\xi_{it})}$$
-
-$\Rightarrow$ $\theta$ is solution to quadratic.
-
-$$\Rightarrow \sigma_{\varepsilon}^2 = \frac{\mathbb{V}(y_{it}) - \sigma_\alpha^2 - \mathbb{V}(\xi_{it})}{(1+\theta^2)}$$
-
-Finally, repeating the steps from age $t+1$ identifies $\mathbb{V}(\xi_{it+1})$, so $\sigma_\eta^2 = \mathbb{V}(\xi_{it+1}) - \rho^2\mathbb{V}(\xi_{it})$ (or, if $\xi$ is stationary, $\sigma^2_\eta = (1-\rho^2)\mathbb{V}(\xi_{it})$).
-
-Done.
-:::
-
----
-
-## Problem 4: One-Period Model with Lognormal Income
+## Problem 1: One-Period Model with Lognormal Income
 
 Consider the following one period model:
 
@@ -182,7 +74,6 @@ Since $\alpha_i \sim \mathcal{N}(\mu, \sigma_\alpha^2)$,
 $$\overline{C} = \int \overline{C}(\alpha_i) di = \exp(\mu + \frac{1}{2}\sigma_\alpha^2)$$
 :::
 
-
 ### Part (e)
 Show that the planner's objective is $\mu$ in the baseline and $\mu + \frac{1}{2}(\sigma_{\varepsilon}^2 + \sigma_\alpha^2)$ at the optimum.
 
@@ -224,140 +115,7 @@ $\sigma_\alpha^2$ measures the variance in income coming from permanent differen
 
 ---
 
-## Problem 5: Two-Period Becker-Tomes Model
-
-Consider the 2-period Becker-Tomes model:
-
-$$\max_{C_1, C_2, X, A} U(C_1) + \beta U(C_2)$$
-
-$$\text{s.t.} \quad C_1 + \psi X + A / (1+r) \leq \Omega + T / (1+r)$$
-
-$$C_2 = A + wz X^\delta - T, \quad A \geq 0$$
-
-where $T$ is a lump-sum tax paid by generation 2 to generation 1.
-
-### Part (a)
-Show that if a household is not constrained, the value of $T$ does not affect any allocations of $C_1, C_2, X$ at the optimum. (Hint: try combining budget constraints).
-
-::: {.callout-note collapse="true"}
-## Solution
-
-If $A > 0$ at the optimum, can combine to get:
-
-$$C_1 + C_2/(1+r) \leq \Omega + wz X^\delta/(1+r) - \psi X \quad (*)$$
-
-since the $T/(1+r)$ received in period 1 exactly offsets the present value of the $T$ paid in period 2. So the household solves:
-
-$$\max_{C_1, C_2, X} U(C_1) + \beta U(C_2) \quad \text{s.t.} \quad (*)$$
-
-Hence $T$ does not feature (as long as $A$ remains positive at the new optimum).
-:::
-
-### Part (b)
-Show that for constrained households:
-
-$$U'(C_1) = \beta\frac{\delta wz X^{\delta-1}}{\psi} U'(C_2) \quad \text{and} \quad (1+r) \leq \frac{\delta wz X^{\delta-1}}{\psi}$$
-
-::: {.callout-note collapse="true"}
-## Solution
-
-When $A = 0$, solve:
-
-$$\max_{C_1, C_2} U(\Omega + T/(1+r) - \psi X) + \beta U(wz X^\delta - T)$$
-
-get
-
-$$\psi U'(\Omega + T/(1+r) - \psi X) = \beta \delta wz X^{\delta-1} U'(wz X^\delta - T)$$
-
-$$\Leftrightarrow U'(C_1) = \beta \frac{\delta wz X^{\delta-1}}{\psi} U'(C_2)$$
-
-Note that the marginal return (in assets) is
-
-$$-\frac{1}{1+r} U'(C_1) + \beta U'(C_2) \leq 0 \quad \Leftrightarrow (1+r) \leq \frac{\delta wz X^{\delta-1}}{\psi}$$
-
-where the equivalence substitutes the FOC for $U'(C_1)$ (if the marginal value were $> 0$, the household would optimally increase $A$ above 0).
-:::
-
-### Part (c)
-Consider a marginal increase in $T$. What happens to the welfare of constrained vs unconstrained households?
-
-::: {.callout-note collapse="true"}
-## Solution
-
-If $T \nearrow$ marginally, change in welfare is
-
-$$u'(C_1) \frac{1}{(1+r)} - \beta u'(C_2) \geq 0$$
-
-for constrained households (by the envelope theorem), where the inequality follows from (b) and is strict when the constraint binds strictly.
-
-Since allocations of unconstrained households are unaffected by $T$ (part (a)) $\Rightarrow$ no welfare effect.
-
-Note: not clear if welfare of children $\nearrow$ in this intervention.
-:::
-
----
-
-## Problem 6: Two-Period Model with Progressive Taxation
-
-For the same 2-period model, suppose budget constraints are now:
-
-$$C_1 + A/(1+r) + \psi X \leq \lambda_{1} \Omega^{1-\tau}$$
-
-$$C_2 = A + \lambda_2 (wz X^\delta)^{1-\tau}, \quad A \geq 0$$
-
-where $\lambda_1$ and $\lambda_2$ are chosen to balance budget in each period.
-
-### Part (a)
-Write the FOC for unconstrained households.
-
-::: {.callout-note collapse="true"}
-## Solution
-
-For unconstrained:
-
-$$U'(C_1) = \beta(1+r)U'(C_2), \qquad (1+r) = \frac{\lambda_2 (1-\tau) \delta(w z)^{1-\tau} X^{\delta(1-\tau)-1}}{\psi}$$
-:::
-
-### Part (b)
-Recall that the planner would set, if possible, $(1+r) = \frac{\delta wz X^{\delta-1}}{\psi}$ in each household $i$. Can the equilibrium with taxation be efficient?
-
-::: {.callout-note collapse="true"}
-## Solution
-
-Comparing to the condition $(1+r) = \frac{\delta wz X^{\delta-1}}{\psi}$,
-
-the private return to $X$ is now $\lambda_2(1-\tau)(wzX^{\delta})^{-\tau}$ times the social return. Except by coincidence this factor is not equal to one, so taxation distorts the choice between financial assets and human capital $\Rightarrow$ not efficient.
-:::
-
-### Part (c)
-Explain, in words, the efficiency cost of progressive taxation in this model. (Hint: compare the household's FOC to the planner's).
-
-::: {.callout-note collapse="true"}
-## Solution
-
-Redistribution reduces the incentives for parents to invest. $\Rightarrow$ An equity-efficiency tradeoff.
-:::
-
-### Part (d)
-Assuming log utility, solve for $X$ when households are constrained. Comment on solution relative to Baseline.
-
-::: {.callout-note collapse="true"}
-## Solution
-
-$$\max_X \log(\lambda_1 \Omega^{1-\tau} - \psi X) + \beta \log\left(\lambda_2 (wz X^\delta)^{1-\tau}\right)$$
-
-$$\Rightarrow \frac{\psi}{\lambda_1 \Omega^{1-\tau} - \psi X} = \frac{\beta (1-\tau) \delta}{X}$$
-
-$$\Leftrightarrow X = \frac{1}{\psi} \times \frac{\beta (1-\tau) \delta}{1 + \beta(1-\tau) \delta} \lambda_1 \Omega^{1-\tau}$$
-
-$$\Rightarrow \text{compared to } X = \frac{1}{\psi} \frac{\beta \delta}{1+\beta \delta} \Omega$$
-
-So taxation also distorts investment of constrained households: it lowers the share of period-1 resources invested, $\frac{\beta(1-\tau)\delta}{1+\beta(1-\tau)\delta} < \frac{\beta\delta}{1+\beta\delta}$, but for poor households it also raises those resources ($\lambda_1\Omega^{1-\tau} > \Omega$ when $\Omega$ is low). The second effect could offset the distortion from incomplete markets, but this depends on parameters $(\lambda_1, \lambda_2, \tau)$.
-:::
-
----
-
-## Problem 7: Insurance and Redistribution in a Two-Period Model
+## Problem 2: Insurance and Redistribution in a Two-Period Model
 
 Consider a two-period model in which income can take two values, $y_{it}\in\{y_{L},y_{H}\}$ with $y_{L}<y_{H}$. Let $\pi$ be the probability that an individual keeps the same income from $t=1$ to $t=2$:
 
@@ -453,9 +211,97 @@ In both cases the exponents converge to $0$ and $1$, so the denominator converge
 - As $\beta\rightarrow 0$, only period 1 matters, and period 1 income is known when $V_{\tau}$ is evaluated. Again there is no risk, so the gain is all redistribution.
 :::
 
+# Income Processes
+
+## Problem 3: Income Process Identification
+
+Consider the income process:
+
+$$y_{it} = \alpha_i + \xi_{it} + \varepsilon_{it}$$
+
+where $\xi_{it} = \rho \xi_{it-1} + \eta_{it}$ and $\eta_{it}, \varepsilon_{it}$ are iid with $\mathbb{V}[\alpha_i] = \sigma_\alpha^2$, $\mathbb{V}[\eta_{it}] = \sigma_\eta^2$, $\mathbb{V}[\varepsilon_{it}] = \sigma_{\varepsilon,t}^2$.
+
+Use population moments to argue that the parameters $\sigma_\alpha^2, \rho, \sigma_\eta^2, \sigma_{\varepsilon,t}^2$ can be identified with panel data. Note that $\sigma^2_{\varepsilon,t}$ is specific to the age $t$.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+**Variance of income:**
+
+$$\mathbb{V}[y_{it}] = \sigma_\alpha^2 + \mathbb{V}(\xi_{it}) + \sigma_{\varepsilon,t}^2$$
+
+$$\mathbb{V}[y_{it+1}] = \sigma_\alpha^2 + \underbrace{\rho^2 \mathbb{V}(\xi_{it}) + \sigma_\eta^2}_{\mathbb{V}(\xi_{it+1})} + \sigma_{\varepsilon,t+1}^2$$
+
+**Covariances:**
+
+$$\mathbb{C}(y_{it}, y_{it+1}) = \sigma_\alpha^2 + \rho \mathbb{V}(\xi_{it})$$
+
+$$\mathbb{C}(y_{it}, y_{it+2}) = \sigma_\alpha^2 + \rho^2 \mathbb{V}(\xi_{it})$$
+
+$$\mathbb{C}(y_{it}, y_{it+3}) = \sigma_\alpha^2 + \rho^3 \mathbb{V}(\xi_{it})$$
+
+**Identification:**
+
+$$\rho = \frac{\mathbb{C}(y_{it}, y_{it+3}) - \mathbb{C}(y_{it}, y_{it+2})}{\mathbb{C}(y_{it}, y_{it+2}) - \mathbb{C}(y_{it}, y_{it+1})} = \frac{(\rho^3 - \rho^2) \mathbb{V}(\xi_{it})}{(\rho^2 - \rho) \mathbb{V}(\xi_{it})}$$
+
+$$\mathbb{V}(\xi_{it}) = \frac{\mathbb{C}(y_{it}, y_{it+2}) - \mathbb{C}(y_{it}, y_{it+1})}{\rho^2 - \rho}$$
+
+$$\sigma_\alpha^2 = \mathbb{C}(y_{it}, y_{it+1}) - \rho \mathbb{V}(\xi_{it})$$
+
+$$\sigma_{\varepsilon,t}^2 = \mathbb{V}[y_{it}] - \sigma_\alpha^2 - \mathbb{V}(\xi_{it}) \quad \text{for each } t$$
+
+Repeating the steps above starting from age $t+1$ (using $\mathbb{C}(y_{it+1},y_{it+2})$, $\mathbb{C}(y_{it+1},y_{it+3})$) identifies $\mathbb{V}(\xi_{it+1})$, and hence $\sigma^2_{\varepsilon,t+1}$. Since $\mathbb{V}(\xi_{it+1}) = \rho^2\mathbb{V}(\xi_{it}) + \sigma^2_{\eta}$:
+
+$$\sigma_\eta^2 = \mathbb{V}(\xi_{it+1}) - \rho^2 \mathbb{V}(\xi_{it}) = \mathbb{V}[y_{it+1}] - \sigma_\alpha^2 - \rho^2 \mathbb{V}(\xi_{it}) - \sigma_{\varepsilon,t+1}^2$$
+
+Done.
+:::
+
 ---
 
-## Problem 8: Identifying a Permanent-Transitory Process with Persistent Transitory Shocks
+## Problem 4: Income Process Identification
+
+Consider the income process:
+
+$$y_{it} = \alpha_i + \xi_{it} + \varepsilon_{it} + \theta \varepsilon_{i,t-1}$$
+
+where $\xi_{it} = \rho \xi_{it-1} + \eta_{it}$, and $(\eta_{it}, \varepsilon_{it})$ are iid with $\mathbb{V}[\alpha_i] = \sigma_\alpha^2$, $\mathbb{V}[\varepsilon_{it}] = \sigma_{\varepsilon}^2$, $\mathbb{V}[\eta_{it}] = \sigma_\eta^2$.
+
+Use population moments to identify the parameters of the income process.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+**Variance of income:**
+
+$$\mathbb{V}[y_{it}] = \sigma_\alpha^2 + \mathbb{V}(\xi_{it}) + (1+\theta^2) \sigma_{\varepsilon}^2$$
+
+$$\mathbb{C}(y_{it}, y_{it+1}) = C_1 = \sigma_\alpha^2 + \rho \mathbb{V}(\xi_{it}) + \theta \sigma_{\varepsilon}^2$$
+
+$$\mathbb{C}(y_{it}, y_{it+2}) = C_2 = \sigma_\alpha^2 + \rho^2 \mathbb{V}(\xi_{it})$$
+
+$$\mathbb{C}(y_{it}, y_{it+s}) = C_s = \sigma_\alpha^2 + \rho^s \mathbb{V}(\xi_{it}) \quad \forall \, s > 1$$
+
+**Identification:**
+
+$$\rho = \frac{C_4 - C_3}{C_3 - C_2} = \frac{\rho^4 - \rho^3}{\rho^3 - \rho^2}$$
+
+$$\mathbb{V}(\xi_{it}) = \frac{C_3 - C_2}{\rho^3 - \rho^2}, \quad \sigma_\alpha^2 = C_2 - \rho^2 \mathbb{V}(\xi_{it})$$
+
+$$\frac{(1+\theta^2)}{\theta} = \frac{\mathbb{V}(y_{it}) - \sigma_\alpha^2 - \mathbb{V}(\xi_{it})}{C_1 - \sigma_\alpha^2 - \rho \mathbb{V}(\xi_{it})}$$
+
+$\Rightarrow$ $\theta$ is solution to quadratic.
+
+$$\Rightarrow \sigma_{\varepsilon}^2 = \frac{\mathbb{V}(y_{it}) - \sigma_\alpha^2 - \mathbb{V}(\xi_{it})}{(1+\theta^2)}$$
+
+Finally, repeating the steps from age $t+1$ identifies $\mathbb{V}(\xi_{it+1})$, so $\sigma_\eta^2 = \mathbb{V}(\xi_{it+1}) - \rho^2\mathbb{V}(\xi_{it})$ (or, if $\xi$ is stationary, $\sigma^2_\eta = (1-\rho^2)\mathbb{V}(\xi_{it})$).
+
+Done.
+:::
+
+---
+
+## Problem 5: Identifying a Permanent-Transitory Process with Persistent Transitory Shocks
 
 Consider the income process:
 
@@ -483,9 +329,9 @@ $$\begin{aligned}
 **Covariances:**
 
 $$\begin{aligned}
-C_{1} &= \mathcal{C}(y_{it},y_{it+1}) = \mathbb{V}(p_{it}) + \rho\mathbb{V}(\zeta_{it}) \\
-C_{2} &= \mathcal{C}(y_{it},y_{it+2}) = \mathbb{V}(p_{it}) + \rho^2\mathbb{V}(\zeta_{it}) \\
-C_{3} &= \mathcal{C}(y_{it},y_{it+3}) = \mathbb{V}(p_{it}) + \rho^3\mathbb{V}(\zeta_{it})
+C_{1} &= \mathbb{C}(y_{it},y_{it+1}) = \mathbb{V}(p_{it}) + \rho\mathbb{V}(\zeta_{it}) \\
+C_{2} &= \mathbb{C}(y_{it},y_{it+2}) = \mathbb{V}(p_{it}) + \rho^2\mathbb{V}(\zeta_{it}) \\
+C_{3} &= \mathbb{C}(y_{it},y_{it+3}) = \mathbb{V}(p_{it}) + \rho^3\mathbb{V}(\zeta_{it})
 \end{aligned}$$
 
 **Identification:** (assuming $\rho\notin\{0,1\}$ and $\mathbb{V}(\zeta_{it})>0$)
@@ -508,79 +354,373 @@ Done.
 
 ---
 
-## Problem 9: Becker-Tomes with Earnings and Wealth Taxes
+## Problem 6: Heterogeneous Growth Rates and Permanent Shocks
 
-Consider the 2-period Becker-Tomes model:
-
-$$\max_{C_1, C_2, X, A} U(C_1) + \beta U(C_2)$$
-
-$$\text{s.t.} \quad C_1 + \psi X + A/(1+r) \leq \Omega$$
-
-$$C_2 = A + b + (1-\tau)wzX^{\delta}, \quad A \geq 0$$
-
-where $\tau$ is a constant marginal tax rate on earnings in period 2 and $b$ is a lump-sum transfer.
+Suppose log earnings of person $i$ at age $a$ are
+$$ y_{ia} = \alpha_{i} + \kappa_{i}(a - a_{0}) + p_{ia} + \varepsilon_{ia},\qquad p_{ia} = p_{i,a-1} + \eta_{ia},$$
+where $(\alpha_{i},\kappa_{i})$ are fixed at labor-market entry with $\mathbb{V}(\kappa_{i}) = \sigma^2_{\kappa}$, and $\eta_{ia}$ and $\varepsilon_{ia}$ are i.i.d. over time with variances $\sigma^2_{\eta}$ and $\sigma^2_{\varepsilon}$. All of $\kappa_{i}$, $\eta_{ia}$, and $\varepsilon_{ia}$ are independent of each other. This combines the "different growth rates" (HIP) model with the random walk (RIP) model. Let $g_{ia} = y_{ia} - y_{i,a-1}$ be earnings growth.
 
 ### Part (a)
-Characterize the first order conditions for constrained and unconstrained households.
+
+Show that $g_{ia} = \kappa_{i} + \eta_{ia} + \varepsilon_{ia} - \varepsilon_{i,a-1}$.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-Unconstrained ($A>0$):
-
-$$U'(C_1) = \beta(1+r)U'(C_2),\qquad \frac{(1-\tau)\delta wzX^{\delta-1}}{\psi} = 1+r$$
-
-Constrained ($A=0$):
-
-$$U'(C_1) = \beta\frac{(1-\tau)\delta wzX^{\delta-1}}{\psi}U'(C_2),\qquad (1+r) \leq \frac{(1-\tau)\delta wzX^{\delta-1}}{\psi}$$
+$\alpha_{i}$ cancels, $\kappa_{i}(a-a_{0}) - \kappa_{i}(a-1-a_{0}) = \kappa_{i}$, $p_{ia} - p_{i,a-1} = \eta_{ia}$, and the transitory part contributes $\varepsilon_{ia} - \varepsilon_{i,a-1}$.
 :::
 
 ### Part (b)
-Are the investment choices of unconstrained households still efficient? Why or why not?
+
+Write out $g_{i,a-1}$ and $g_{i,a-2}$. For each of the pairs $(g_{ia},g_{ia})$, $(g_{ia},g_{i,a-1})$, and $(g_{ia},g_{i,a-2})$, list the terms the two growth rates have in common. Use this to show that
+$$\mathbb{V}(g_{ia}) = \sigma^2_{\kappa} + \sigma^2_{\eta} + 2\sigma^2_{\varepsilon},\qquad \mathbb{C}(g_{ia},g_{i,a-1}) = \sigma^2_{\kappa} - \sigma^2_{\varepsilon},\qquad \mathbb{C}(g_{ia},g_{i,a-j}) = \sigma^2_{\kappa}\ \text{ for } j\geq 2.$$
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-No. Efficiency requires
+$g_{i,a-1} = \kappa_{i} + \eta_{i,a-1} + \varepsilon_{i,a-1} - \varepsilon_{i,a-2}$ and $g_{i,a-2} = \kappa_{i} + \eta_{i,a-2} + \varepsilon_{i,a-2} - \varepsilon_{i,a-3}$.
 
-$$\frac{\delta wzX^{\delta-1}}{\psi} = 1+r$$
-
-The tax reduces the private return to $X$ by the factor $(1-\tau)$, so unconstrained households invest less than is efficient.
+- $(g_{ia},g_{ia})$: every term, so $\mathbb{V}(g_{ia}) = \sigma^2_{\kappa} + \sigma^2_{\eta} + \sigma^2_{\varepsilon} + \sigma^2_{\varepsilon}$.
+- $(g_{ia},g_{i,a-1})$: $\kappa_{i}$, and $\varepsilon_{i,a-1}$, which enters $g_{ia}$ with a minus sign and $g_{i,a-1}$ with a plus sign. So $\mathbb{C}(g_{ia},g_{i,a-1}) = \sigma^2_{\kappa} - \sigma^2_{\varepsilon}$.
+- $(g_{ia},g_{i,a-2})$: only $\kappa_{i}$, so the covariance is $\sigma^2_{\kappa}$. The same is true for any $j\geq 2$.
 :::
 
 ### Part (c)
-Suppose instead that the tax $\tau$ is levied on total wealth instead of just earnings, so that
 
-$$C_2 = b + (1-\tau)\left[A + wzX^{\delta}\right]$$
-
-Characterize the FOCs for households. How do they compare with the previous case?
+Show that the three parameters $(\sigma^2_{\kappa},\sigma^2_{\eta},\sigma^2_{\varepsilon})$ are identified: write each one in terms of $\mathbb{V}(g_{ia})$, $\mathbb{C}(g_{ia},g_{i,a-1})$, and $\mathbb{C}(g_{ia},g_{i,a-2})$.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-For unconstrained households, combine the budget constraints:
+Work from the bottom up:
 
-$$C_1 + \frac{C_2}{(1+r)(1-\tau)} + \psi X \leq \Omega + \frac{b}{(1+r)(1-\tau)} + \frac{wzX^{\delta}}{1+r}$$
-
-so
-
-$$U'(C_1) = \beta(1+r)(1-\tau)U'(C_2),\qquad \frac{\delta wzX^{\delta-1}}{\psi} = 1+r$$
-
-For constrained households ($A=0$):
-
-$$U'(C_1) = \beta\frac{(1-\tau)\delta wzX^{\delta-1}}{\psi}U'(C_2)$$
-
-Comparison:
-
-- Unconstrained households' investment is no longer distorted, since the tax hits financial assets and human capital equally. But they do transfer less to period 2 (to the child) relative to their own consumption.
-- The distortion for constrained households is identical to the previous case.
+$$\sigma^2_{\kappa} = \mathbb{C}(g_{ia},g_{i,a-2}),\qquad \sigma^2_{\varepsilon} = \sigma^2_{\kappa} - \mathbb{C}(g_{ia},g_{i,a-1}),\qquad \sigma^2_{\eta} = \mathbb{V}(g_{ia}) - \sigma^2_{\kappa} - 2\sigma^2_{\varepsilon}.$$
 :::
 
 ### Part (d)
-Does the planner still face an equity-efficiency trade-off?
+
+In a panel, a researcher computes $\widehat{\mathbb{V}}(g_{ia}) = 0.10$, $\widehat{\mathbb{C}}(g_{ia},g_{i,a-1}) = -0.02$, and $\widehat{\mathbb{C}}(g_{ia},g_{i,a-2}) = 0.01$. Estimate the three parameters.
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-Yes. The planner can increase the equality of consumption in period 2, but there is still an efficiency cost from the distortion in constrained households' investment problem. Taxation may also reduce aggregate consumption in period 2 by distorting all households' intertemporal Euler equation.
+$\hat{\sigma}^2_{\kappa} = 0.01$, $\hat{\sigma}^2_{\varepsilon} = 0.01 - (-0.02) = 0.03$, and $\hat{\sigma}^2_{\eta} = 0.10 - 0.01 - 2\times 0.03 = 0.03$.
+:::
+
+### Part (e)
+
+A second researcher assumes there is no heterogeneity in growth rates ($\sigma^2_{\kappa} = 0$, the RIP model) and uses only $\mathbb{V}(g_{ia})$ and $\mathbb{C}(g_{ia},g_{i,a-1})$.
+
+1. Under their model, $\mathbb{V}(g_{ia}) = \sigma^2_{\eta} + 2\sigma^2_{\varepsilon}$ and $\mathbb{C}(g_{ia},g_{i,a-1}) = -\sigma^2_{\varepsilon}$. What are their estimates of $\sigma^2_{\varepsilon}$ and $\sigma^2_{\eta}$, using the moments from part (d)?
+2. Compare with part (d). Do they overstate or understate the variance of permanent shocks? Why?
+3. What does this imply for their conclusions about the welfare gains from **insurance** relative to **redistribution**?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+1. $\hat{\sigma}^2_{\varepsilon} = 0.02$ and $\hat{\sigma}^2_{\eta} = 0.10 - 2\times 0.02 = 0.06$.
+2. They estimate twice the true variance of permanent shocks (0.06 instead of 0.03). Differences in growth rates make earnings fan out over the life cycle, and a model without them can only explain this fanning out with permanent shocks. (This is the point of @Guvenen2009: imposing RIP overstates the persistence and size of shocks.)
+3. Permanent shocks are risk that arrives during working life, so removing their effect is **insurance**. Differences in $\kappa_{i}$ that are known at entry are a matter of **redistribution**. The second researcher overstates the gains from insurance and understates the role of redistribution.
+:::
+
+# The Becker-Tomes Model
+
+## Problem 7: Borrowing Constraints and the IGE
+
+This problem is a close relative of the IGE derivation in the Becker-Tomes lecture, with one extra ingredient: the parent's own human capital also helps the child (for example, parents with more education teach more at home).
+
+A parent has earnings $Y_{p}$, log earnings $y_{p} = \log(Y_{p})$, and no other wealth, so their wealth is $\Omega = Y_{p}$. They solve
+$$\max_{C_1, C_2, X, A'} \log(C_1) + \beta\log(C_2)\quad\text{s.t.}\quad C_1 + \psi X + \frac{A'}{1+r}\leq\Omega,\qquad C_2 = A' + wzY_{p}^{\gamma}X^{\delta},$$
+where $z > 0$ is the child's ability, $\gamma\in(0,1)$, and $\delta\in(0,1)$. The child's earnings are $wzY_{p}^{\gamma}X^{\delta}$, so the child's log earnings are
+$$y_{c} = \log(w) + \log(z) + \gamma y_{p} + \delta\log(X).$$
+
+Ability is partly inherited, so $\log(z)$ is correlated with $y_{p}$. Let $\mathbb{V}(y_{p})$ be the variance of parents' log earnings and $\mathbb{C}(\log z, y_{p})$ the covariance between the child's log ability and the parent's log earnings. The IGE is $\mathbb{C}(y_{c},y_{p})/\mathbb{V}(y_{p})$.
+
+**Useful facts.** For constants $a$ and $b$ and random variables $x$ and $y$: $\mathbb{C}(a + bx, y) = b\,\mathbb{C}(x,y)$, $\mathbb{C}(y,y) = \mathbb{V}(y)$, and $\mathbb{C}(x + by, y) = \mathbb{C}(x,y) + b\,\mathbb{V}(y)$.
+
+### Part (a)
+
+Suppose families are **not** borrowing constrained. Substitute the budget constraints into the objective, take the first-order conditions for $A'$ and $X$, and divide one by the other to show that
+$$\frac{\delta wzY_{p}^{\gamma}X^{\delta-1}}{\psi} = 1+r\qquad\Rightarrow\qquad X^{*} = \left(\frac{\delta wzY_{p}^{\gamma}}{\psi(1+r)}\right)^{\frac{1}{1-\delta}}.$$
+
+::: {.callout-note collapse="true"}
+## Solution
+
+Substituting, the parent maximizes $\log\left(\Omega - \psi X - \frac{A'}{1+r}\right) + \beta\log\left(A' + wzY_{p}^{\gamma}X^{\delta}\right)$. The FOCs are
+
+$$A':\ \frac{1}{(1+r)C_1} = \frac{\beta}{C_2},\qquad X:\ \frac{\psi}{C_1} = \frac{\beta\delta wzY_{p}^{\gamma}X^{\delta-1}}{C_2}.$$
+
+Dividing the second by the first: $\psi(1+r) = \delta wzY_{p}^{\gamma}X^{\delta-1}$. Solving, $X^{\delta - 1} = \frac{\psi(1+r)}{\delta wzY_{p}^{\gamma}}$, so $X^{*} = \left(\frac{\delta wzY_{p}^{\gamma}}{\psi(1+r)}\right)^{\frac{1}{1-\delta}}$.
+:::
+
+### Part (b)
+
+1. Show that $\log(X^{*}) = \frac{1}{1-\delta}\left[\log\left(\frac{\delta w}{\psi(1+r)}\right) + \log(z) + \gamma y_{p}\right]$.
+2. Substitute into the formula for $y_{c}$ to show that $y_{c} = a_{u} + \frac{1}{1-\delta}\left(\log(z) + \gamma y_{p}\right)$, where $a_{u}$ is a constant. (Hint: $1 + \frac{\delta}{1-\delta} = \frac{1}{1-\delta}$.)
+3. Use the useful facts to show that
+$$\text{IGE}_{u} = \frac{1}{1-\delta}\left(\gamma + \frac{\mathbb{C}(\log z, y_{p})}{\mathbb{V}(y_{p})}\right).$$
+
+::: {.callout-note collapse="true"}
+## Solution
+
+1. Take logs of $X^{*}$, using $\log(Y_{p}^{\gamma}) = \gamma y_{p}$.
+2. $y_{c} = \log(w) + \log(z) + \gamma y_{p} + \frac{\delta}{1-\delta}\left[\log\left(\frac{\delta w}{\psi(1+r)}\right) + \log(z) + \gamma y_{p}\right]$. Collecting terms, $y_{c} = a_{u} + \frac{1}{1-\delta}\left(\log(z) + \gamma y_{p}\right)$ with $a_{u} = \log(w) + \frac{\delta}{1-\delta}\log\left(\frac{\delta w}{\psi(1+r)}\right)$.
+3. $\mathbb{C}(y_{c},y_{p}) = \frac{1}{1-\delta}\left(\mathbb{C}(\log z, y_{p}) + \gamma\,\mathbb{V}(y_{p})\right)$. Dividing by $\mathbb{V}(y_{p})$ gives the result.
+:::
+
+### Part (c)
+
+Now suppose **all** families are borrowing constrained ($A' = 0$).
+
+1. Write the parent's problem with $A' = 0$, take the first-order condition for $X$, and show that $X^{c} = \kappa\,\Omega$ with $\kappa = \frac{\beta\delta}{\psi(1+\beta\delta)}$.
+2. Show that $y_{c} = a_{c} + \log(z) + (\gamma + \delta)y_{p}$, where $a_{c}$ is a constant.
+3. Show that
+$$\text{IGE}_{c} = \gamma + \delta + \frac{\mathbb{C}(\log z, y_{p})}{\mathbb{V}(y_{p})}.$$
+
+::: {.callout-note collapse="true"}
+## Solution
+
+1. The parent maximizes $\log(\Omega - \psi X) + \beta\log(wzY_{p}^{\gamma}) + \beta\delta\log(X)$. The FOC is $\frac{\psi}{\Omega - \psi X} = \frac{\beta\delta}{X}$, so $\psi X = \beta\delta(\Omega - \psi X)$, i.e. $\psi X(1+\beta\delta) = \beta\delta\Omega$, which gives $X^{c}$.
+2. $\log(X^{c}) = \log(\kappa) + y_{p}$, so $y_{c} = \log(w) + \log(z) + \gamma y_{p} + \delta\log(\kappa) + \delta y_{p}$, with $a_{c} = \log(w) + \delta\log(\kappa)$.
+3. $\mathbb{C}(y_{c},y_{p}) = \mathbb{C}(\log z, y_{p}) + (\gamma+\delta)\mathbb{V}(y_{p})$. Dividing by $\mathbb{V}(y_{p})$ gives the result.
+:::
+
+### Part (d)
+
+1. Use part (b) to write $\gamma + \frac{\mathbb{C}(\log z, y_{p})}{\mathbb{V}(y_{p})}$ in terms of $\text{IGE}_{u}$, and substitute into part (c) to show that $\text{IGE}_{c} = \delta + (1-\delta)\,\text{IGE}_{u}$.
+2. Show that $\text{IGE}_{c} - \text{IGE}_{u} = \delta(1-\text{IGE}_{u})$, so the IGE is higher with constraints whenever $\text{IGE}_{u} < 1$.
+3. If $\delta = 0.4$ and $\text{IGE}_{u} = 0.5$, what is $\text{IGE}_{c}$?
+4. Explain in words why the IGE is higher when families are constrained.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+1. From part (b), $\gamma + \frac{\mathbb{C}(\log z, y_{p})}{\mathbb{V}(y_{p})} = (1-\delta)\,\text{IGE}_{u}$. Substituting into part (c), $\text{IGE}_{c} = \delta + (1-\delta)\,\text{IGE}_{u}$.
+2. $\text{IGE}_{c} - \text{IGE}_{u} = \delta - \delta\,\text{IGE}_{u} = \delta(1-\text{IGE}_{u})$.
+3. $0.4 + 0.6\times 0.5 = 0.7$.
+4. When families are constrained, investment depends on the parent's resources: richer parents invest more, so parent earnings raise child earnings through a **resource** channel (elasticity $\delta$), on top of inherited ability and the direct effect of parents' human capital ($\gamma$).
+:::
+
+### Part (e)
+
+In this version of the model, the IGE depends on $\gamma$ even when families are **not** constrained. Would a cash transfer to unconstrained parents raise their children's earnings? What does this imply about using the IGE alone to test for borrowing constraints?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+No. $\gamma$ captures the effect of the parent's **human capital** (their earnings), not their money. A cash transfer raises $\Omega$ but not $Y_{p}$ in the child's earnings, and unconstrained investment does not depend on $\Omega$, so the child's earnings do not change.
+
+So a high IGE does not by itself show that families are constrained: parent and child earnings can be linked through inherited ability and parents' human capital even when everyone can borrow. To test for constraints we need variation in parental **resources** that is unrelated to ability and parental human capital, such as the quasi-experimental evidence from lecture 8 [@Dahl2012; @Barr2022].
+:::
+
+---
+
+## Problem 8: Efficiency in the Becker-Tomes Model
+
+Consider the two-period Becker-Tomes model. A parent with wealth $\Omega$ solves
+$$\max_{C_1, C_2, X, A'} u(C_1) + \beta u(C_2)\quad\text{s.t.}\quad C_1 + \psi X + \frac{A'}{1+r}\leq\Omega,\qquad C_2 = A' + wzX^{\delta},$$
+where $z$ is the child's ability, $\delta\in(0,1)$, and $u$ is increasing and concave.
+
+### Part (a)
+
+Suppose the parent can borrow ($A'$ can be negative). Substitute the budget constraints into the objective, so that the parent chooses only $A'$ and $X$. Take the two first-order conditions and show that
+
+$$u'(C_1) = \beta(1+r)u'(C_2),\qquad \frac{\delta wzX^{\delta-1}}{\psi} = 1+r.$$
+
+Interpret the second condition. Does investment depend on $\Omega$?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+The parent maximizes $u\left(\Omega - \psi X - \frac{A'}{1+r}\right) + \beta u\left(A' + wzX^{\delta}\right)$. The FOCs are
+
+$$A':\ \frac{1}{1+r}u'(C_1) = \beta u'(C_2),\qquad X:\ \psi u'(C_1) = \beta\delta wzX^{\delta-1}u'(C_2).$$
+
+The first is the Euler equation. Dividing the second by the first gives $\psi(1+r) = \delta wzX^{\delta-1}$.
+
+The left-hand side of $\frac{\delta wzX^{\delta-1}}{\psi} = 1+r$ is the return on the last dollar invested in the child; the right-hand side is the return on a dollar saved. Parents invest until the two are equal. Investment depends only on $z$ and prices, not on $\Omega$.
+:::
+
+### Part (b)
+
+A planner chooses $\{C_{i1}, C_{i2}, X_{i}\}$ for every family $i$ to maximize $\int\left(\mu_{i1}u(C_{i1}) + \mu_{i2}u(C_{i2})\right)di$, where $\mu_{i1},\mu_{i2} > 0$ are welfare weights, subject to
+$$\int C_{i1}\,di + \frac{1}{1+r}\int C_{i2}\,di \leq \int\Omega_{i}\,di + \frac{w}{1+r}\int z_{i}X_{i}^{\delta}\,di - \psi\int X_{i}\,di.$$
+Let $\lambda$ be the multiplier on the resource constraint.
+
+1. Show that the planner's first-order conditions are
+$$\mu_{i1}u'(C_{i1}) = \lambda,\qquad \mu_{i2}u'(C_{i2}) = \frac{\lambda}{1+r},\qquad \frac{\delta wz_{i}X_{i}^{\delta-1}}{\psi} = 1+r.$$
+2. Compare the planner's choice of investment with the parent's choice in part (a).
+3. Show that the planner's consumption choices satisfy $u'(C_{i1}) = \frac{\mu_{i2}}{\mu_{i1}}(1+r)u'(C_{i2})$. For what weights does this match the parent's Euler equation?
+4. What do you conclude about the efficiency of the market outcome?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+1. The Lagrangian is $\int\left(\mu_{i1}u(C_{i1}) + \mu_{i2}u(C_{i2})\right)di + \lambda\left[\int\Omega_{i}di + \frac{w}{1+r}\int z_{i}X_{i}^{\delta}di - \psi\int X_{i}di - \int C_{i1}di - \frac{1}{1+r}\int C_{i2}di\right]$. Differentiating with respect to $C_{i1}$, $C_{i2}$, and $X_{i}$ gives $\mu_{i1}u'(C_{i1}) = \lambda$, $\mu_{i2}u'(C_{i2}) = \frac{\lambda}{1+r}$, and $\lambda\left(\frac{\delta wz_{i}X_{i}^{\delta-1}}{1+r} - \psi\right) = 0$.
+2. They are identical: for any welfare weights, the planner chooses the same investment as the parent.
+3. Dividing the first FOC by the second, $\frac{\mu_{i1}u'(C_{i1})}{\mu_{i2}u'(C_{i2})} = 1+r$, so $u'(C_{i1}) = \frac{\mu_{i2}}{\mu_{i1}}(1+r)u'(C_{i2})$. This matches the Euler equation when $\mu_{i2}/\mu_{i1} = \beta$ (and the weights $\mu_{i1}$ are chosen so that the planner gives each family the consumption it chooses in the market).
+4. The market outcome is what the planner would choose for some set of weights, so it is **Pareto efficient**. A planner with different weights would choose a different distribution of consumption, but the same investment: the only role for policy is **redistribution**.
+:::
+
+### Part (c)
+
+Suppose the government gives a lump-sum transfer $T$ to an unconstrained parent, so wealth becomes $\Omega + T$. Use part (a) to show that investment does not change. What happens to the transfer? What does this imply about the trade-off between equity and efficiency?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+$\Omega$ does not appear in the condition $\frac{\delta wzX^{\delta-1}}{\psi} = 1+r$, so $X$ is unchanged. The transfer is split between $C_1$ and (through $A'$) $C_2$. Lump-sum transfers can redistribute without changing investment, so there is no equity-efficiency trade-off.
+:::
+
+### Part (d)
+
+Now suppose bequests must be non-negative, $A'\geq 0$, and consider a family for which the constraint binds ($A' = 0$).
+
+1. Write the parent's problem with $A' = 0$ (so they choose only $X$) and show that the first-order condition is
+$$u'(C_1) = \beta\,\frac{\delta wzX^{\delta-1}}{\psi}\,u'(C_2).$$
+2. The constraint binds because the parent would like to **borrow**: at $A' = 0$, the marginal value of lowering $A'$ is positive, $\frac{1}{1+r}u'(C_1) - \beta u'(C_2) > 0$. Substitute the FOC from step 1 into this inequality to show that
+$$\frac{\delta wzX^{\delta-1}}{\psi} > 1+r.$$
+3. Interpret: is investment too high or too low compared with the efficient level?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+1. The parent maximizes $u(\Omega - \psi X) + \beta u(wzX^{\delta})$. The FOC is $\psi u'(C_1) = \beta\delta wzX^{\delta-1}u'(C_2)$; divide by $\psi$.
+2. Substituting, $\frac{1}{1+r}\beta\frac{\delta wzX^{\delta-1}}{\psi}u'(C_2) - \beta u'(C_2) > 0$. Dividing by $\beta u'(C_2) > 0$ and rearranging gives the result.
+3. The return on the last dollar invested is higher than the return on saving. Since the return falls as $X$ rises, investment is **below** the efficient level: the family would invest more if it could borrow against the child's future earnings.
+:::
+
+### Part (e)
+
+Now suppose $u(C) = \log(C)$.
+
+1. Show that the constrained investment is $X^{c} = \kappa\,\Omega$ with $\kappa = \frac{\beta\delta}{\psi(1+\beta\delta)}$.
+2. Recall from part (a) that unconstrained investment is $X^{*}(z) = \left(\frac{\delta wz}{\psi(1+r)}\right)^{\frac{1}{1-\delta}}$. Since the return $\frac{\delta wzX^{\delta-1}}{\psi}$ falls as $X$ rises, the condition in part (d) holds exactly when $X^{c} < X^{*}(z)$. Show that this means the family is constrained if and only if
+$$\Omega < \overline{\Omega}(z) = \frac{1+\beta\delta}{\beta\delta}\,\psi X^{*}(z).$$
+3. Which families are constrained? Since $X^{*}(z)$ rises with $z$, who loses most from borrowing constraints?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+1. With log utility the FOC from part (d) is $\frac{\psi}{\Omega - \psi X} = \frac{\beta\delta wzX^{\delta-1}}{wzX^{\delta}} = \frac{\beta\delta}{X}$. So $\psi X = \beta\delta(\Omega - \psi X)$, which gives $X^{c} = \frac{\beta\delta}{\psi(1+\beta\delta)}\Omega$.
+2. $\kappa\Omega < X^{*}(z)\ \Leftrightarrow\ \Omega < X^{*}(z)/\kappa = \frac{1+\beta\delta}{\beta\delta}\psi X^{*}(z)$.
+3. Families with **low wealth** relative to their child's ability. Since $\overline{\Omega}(z)$ rises with $z$, high-ability children are constrained over a wider range of wealth: the losses are concentrated on **high-ability children in poor families**.
+:::
+
+### Part (f)
+
+The government offers a constrained family a loan: it gives the parent $b$ in period 1 and collects $(1+r)b$ from the child in period 2. This costs the government nothing in present value.
+
+1. The family's value is $V(b) = \max_{X}\ u(\Omega + b - \psi X) + \beta u(wzX^{\delta} - (1+r)b)$. By the envelope theorem, we can find $V'(0)$ by differentiating with respect to $b$ while holding $X$ fixed. Show that $V'(0) = u'(C_1) - \beta(1+r)u'(C_2)$.
+2. Use part (d) to show that $V'(0) > 0$. Is this a Pareto improvement?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+1. Holding $X$ fixed, $b$ raises $C_1$ one-for-one and lowers $C_2$ by $(1+r)$, so $V'(0) = u'(C_1) - \beta(1+r)u'(C_2)$.
+2. From part (d), $u'(C_1) = \beta\frac{\delta wzX^{\delta-1}}{\psi}u'(C_2)$, so $V'(0) = \beta u'(C_2)\left[\frac{\delta wzX^{\delta-1}}{\psi} - (1+r)\right] > 0$. The family gains, the government breaks even, and no one else is affected: a **Pareto improvement**. So when some families are constrained, the market outcome is **inefficient**, and policy can raise efficiency, not only redistribute.
+:::
+
+### Part (g)
+
+In practice the government cannot observe $z$, so it cannot tell who is constrained. Explain why targeting transfers on parental income helps, and why it is imperfect. Explain why a transfer to a constrained family can improve both equity and efficiency.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+Constrained families have low wealth, so income-targeted transfers reach many of them. But they also reach poor families whose children have low ability, who are not constrained: for them the transfer is only redistribution (it raises consumption, not investment). They also miss richer families with very high-ability children, who may still be constrained.
+
+A transfer to a constrained family reduces inequality (equity), and it raises investment toward the efficient level, where the return exceeds $1+r$, so total resources rise (efficiency).
+:::
+
+---
+
+## Problem 9: What Does the Evidence Tell Us? Income and Direct Investment
+
+Consider the two-period Becker-Tomes model with log utility. A parent has earnings $Y_{p}$, log earnings $y_{p} = \log(Y_{p})$, and no other wealth, so $\Omega = Y_{p}$. They solve
+$$\max_{C_1, C_2, X, A'} \log(C_1) + \beta\log(C_2)\quad\text{s.t.}\quad C_1 + \psi X + \frac{A'}{1+r}\leq\Omega,\qquad C_2 = A' + wzX^{\delta},\qquad A'\geq 0.$$
+Recall that an unconstrained family invests $X^{*}(z) = \left(\frac{\delta wz}{\psi(1+r)}\right)^{\frac{1}{1-\delta}}$, and a constrained family invests $X^{c} = \kappa\,\Omega$ with $\kappa = \frac{\beta\delta}{\psi(1+\beta\delta)}$. The child's log earnings (our measure of their skills) are $y_{c} = \log(w) + \log(z) + \delta\log(X)$.
+
+Notation: $\mathbb{V}(x)$ is the variance of $x$ and $\mathbb{C}(x,y)$ is the covariance of $x$ and $y$.
+
+### Part (a): Correlation is not causation
+
+Suppose all families are unconstrained, so that (as in the lecture) $y_{c} = a_{u} + \frac{1}{1-\delta}\log(z)$ for a constant $a_{u}$. Ability is partly inherited:
+$$\log(z) = \lambda y_{p} + e,\qquad \lambda > 0,$$
+where $e$ is independent of $y_{p}$.
+
+1. Show that the OLS slope from regressing $y_{c}$ on $y_{p}$, $\frac{\mathbb{C}(y_{c},y_{p})}{\mathbb{V}(y_{p})}$, equals $\frac{\lambda}{1-\delta} > 0$.
+2. Now give a parent a cash transfer $T$, so their wealth is $\Omega + T$. What is the effect on the child's log earnings?
+3. Why does the OLS slope not measure the causal effect of parental resources? Why do we need (quasi-)experimental variation in income, as in @Dahl2012?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+1. $y_{c} = a_{u} + \frac{\lambda}{1-\delta}y_{p} + \frac{1}{1-\delta}e$, so $\mathbb{C}(y_{c},y_{p}) = \frac{\lambda}{1-\delta}\mathbb{V}(y_{p})$ (since $e$ is independent of $y_{p}$). Dividing by $\mathbb{V}(y_{p})$ gives the result.
+2. Zero. $X^{*}(z)$ does not depend on $\Omega$, so $y_{c}$ does not change.
+3. Richer parents tend to have more able children, and ability raises the child's earnings whatever the parents spend. The OLS slope picks up this inherited ability, so it is positive even though parental resources have no causal effect. To measure the causal effect we need changes in income that are unrelated to ability, such as the EITC expansions used by @Dahl2012.
+:::
+
+### Part (b): The effect of income when families are constrained
+
+Now consider a constrained family that receives a cash transfer $T$ and remains constrained, so $X = \kappa(\Omega + T)$.
+
+1. Show that $y_{c} = \log(w) + \log(z) + \delta\log(\kappa) + \delta\log(\Omega + T)$.
+2. Show that $\frac{\partial y_{c}}{\partial T} = \frac{\delta}{\Omega + T}$. Is the effect larger for poorer or richer families?
+3. @Dahl2012 find that extra income raises children's test scores, with larger effects for more disadvantaged families. Using parts (a) and (b), what does this suggest about the families in their sample? What does it imply about the efficiency of their investment?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+1. $\log(X) = \log(\kappa) + \log(\Omega + T)$; substitute into $y_{c}$.
+2. $\frac{\partial}{\partial T}\delta\log(\Omega + T) = \frac{\delta}{\Omega + T}$. The effect is **larger for poorer** families (smaller $\Omega$).
+3. Without constraints the effect would be zero (part a). A positive effect suggests the families are **constrained**, and the larger effects for disadvantaged families fit part (b). Constrained families invest less than is efficient (Problem 8), so transfers to them can raise efficiency as well as redistribute. (A caveat: income effects could also arise without constraints if parents value their child's skills directly, as a consumption good.)
+:::
+
+### Part (c): Direct investment for unconstrained families
+
+A program gives a family $g$ units of investment for free (for example, home visiting or preschool). It is a perfect substitute for the parent's own investment $X\geq 0$, so the child's earnings are $wz(X+g)^{\delta}$ and the parent pays only for $X$.
+
+1. Suppose the family is unconstrained. Show that the first-order condition for $X$ (when $X > 0$) is $\frac{\delta wz(X+g)^{\delta-1}}{\psi} = 1+r$, so that $X + g = X^{*}(z)$. If $g < X^{*}(z)$, what is the effect of the program on the child's earnings?
+2. Now suppose $g > X^{*}(z)$. What does the parent choose? Does the program raise the child's earnings? Is the resulting investment efficient?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+1. The parent's problem is the same as before with $X$ replaced by $X + g$ in the child's earnings, so the FOC is $\frac{\delta wz(X+g)^{\delta-1}}{\psi} = 1+r$, which pins down total investment at $X^{*}(z)$. With $g < X^{*}(z)$, the parent sets $X = X^{*}(z) - g$: full **crowd-out**. The child's earnings do not change; the family spends the savings on consumption and bequests.
+2. The parent would like $X = X^{*}(z) - g < 0$, but $X\geq 0$, so they choose $X = 0$. Total investment is $g > X^{*}(z)$, so the child's earnings **rise**. But now the return on the last unit, $\frac{\delta wzg^{\delta-1}}{\psi}$, is below $1+r$: investment is **above** the efficient level.
+:::
+
+### Part (d): Direct investment for constrained families
+
+Now suppose the family is constrained ($A' = 0$) both before and after the program.
+
+1. Write the parent's problem with $A' = 0$ and show that the first-order condition for $X$ is $\frac{\psi}{\Omega - \psi X} = \frac{\beta\delta}{X + g}$.
+2. Rearrange to show that $\psi(1+\beta\delta)(X+g) = \beta\delta(\Omega + \psi g)$, and hence
+$$X + g = \kappa\,(\Omega + \psi g).$$
+(Hint: write $\Omega - \psi X = (\Omega + \psi g) - \psi(X + g)$.)
+3. Compare with a cash transfer $T = \psi g$. By how much does total investment rise? Is there crowd-out?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+1. The parent maximizes $\log(\Omega - \psi X) + \beta\log(wz) + \beta\delta\log(X + g)$. Differentiating with respect to $X$: $-\frac{\psi}{\Omega - \psi X} + \frac{\beta\delta}{X+g} = 0$.
+2. Cross-multiplying, $\psi(X+g) = \beta\delta(\Omega - \psi X) = \beta\delta(\Omega + \psi g) - \beta\delta\psi(X+g)$. Collecting the $(X+g)$ terms gives $\psi(1+\beta\delta)(X+g) = \beta\delta(\Omega + \psi g)$, and dividing by $\psi(1+\beta\delta)$ gives the result.
+3. This is exactly the investment of a constrained family with wealth $\Omega + \psi g$: the program is equivalent to a cash transfer of its market value $\psi g$. Total investment rises by $\kappa\psi g = \frac{\beta\delta}{1+\beta\delta}g < g$, so there is **partial crowd-out**: the parent spends part of the freed-up resources on their own consumption.
+:::
+
+### Part (e): Crowd-in
+
+@AttanasioColombia2020 find that a home-visiting program in Colombia raised children's skills, and that the effect worked through **higher** parental investment. Parts (c) and (d) say a program that only provides investment should crowd parental investment **out**.
+
+Suppose instead that the program raises the productivity of the parent's investment (for example, by teaching parents how to play and read with their child), so the child's earnings become $wzAX^{\delta}$ with $A > 1$.
+
+1. Show that an unconstrained family's investment becomes $X^{*} = \left(\frac{\delta wzA}{\psi(1+r)}\right)^{\frac{1}{1-\delta}}$, which rises with $A$.
+2. What does this suggest about how to interpret the evidence of crowd-in? What does a positive effect of a direct investment on skills tell us about the technology of skill formation?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+1. The FOC becomes $\frac{\delta wzAX^{\delta-1}}{\psi} = 1+r$; solving gives the formula. Since the exponent $\frac{1}{1-\delta}$ is positive, $X^{*}$ rises with $A$.
+2. Crowd-in suggests the program did more than add resources: it changed the return to parents' own investment (through information, skills, or complementarity between the program and parents' time). In that case even unconstrained parents invest more. A positive effect of direct investment on skills tells us that investment is **productive** (the technology), but the size of the effect also depends on how parents respond, which depends on constraints and on what the program changes.
 :::

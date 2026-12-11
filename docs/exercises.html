@@ -20,41 +20,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
 }
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
 }
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
 }
-</style>
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -187,10 +173,9 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#problem-1-income-process-identification" id="toc-problem-1-income-process-identification" class="nav-link active" data-scroll-target="#problem-1-income-process-identification">Problem 1: Income Process Identification</a></li>
-  <li><a href="#problem-2-estimating-variance-from-data" id="toc-problem-2-estimating-variance-from-data" class="nav-link" data-scroll-target="#problem-2-estimating-variance-from-data">Problem 2: Estimating Variance from Data</a></li>
-  <li><a href="#problem-3-income-process-identification" id="toc-problem-3-income-process-identification" class="nav-link" data-scroll-target="#problem-3-income-process-identification">Problem 3: Income Process Identification</a></li>
-  <li><a href="#problem-4-one-period-model-with-lognormal-income" id="toc-problem-4-one-period-model-with-lognormal-income" class="nav-link" data-scroll-target="#problem-4-one-period-model-with-lognormal-income">Problem 4: One-Period Model with Lognormal Income</a>
+  <li><a href="#insurance-and-redistribution" id="toc-insurance-and-redistribution" class="nav-link active" data-scroll-target="#insurance-and-redistribution">Insurance and Redistribution</a>
+  <ul class="collapse">
+  <li><a href="#problem-1-one-period-model-with-lognormal-income" id="toc-problem-1-one-period-model-with-lognormal-income" class="nav-link" data-scroll-target="#problem-1-one-period-model-with-lognormal-income">Problem 1: One-Period Model with Lognormal Income</a>
   <ul class="collapse">
   <li><a href="#part-a" id="toc-part-a" class="nav-link" data-scroll-target="#part-a">Part (a)</a></li>
   <li><a href="#part-b" id="toc-part-b" class="nav-link" data-scroll-target="#part-b">Part (b)</a></li>
@@ -200,34 +185,57 @@ window.Quarto = {
   <li><a href="#part-f" id="toc-part-f" class="nav-link" data-scroll-target="#part-f">Part (f)</a></li>
   <li><a href="#part-g" id="toc-part-g" class="nav-link" data-scroll-target="#part-g">Part (g)</a></li>
   </ul></li>
-  <li><a href="#problem-5-two-period-becker-tomes-model" id="toc-problem-5-two-period-becker-tomes-model" class="nav-link" data-scroll-target="#problem-5-two-period-becker-tomes-model">Problem 5: Two-Period Becker-Tomes Model</a>
+  <li><a href="#problem-2-insurance-and-redistribution-in-a-two-period-model" id="toc-problem-2-insurance-and-redistribution-in-a-two-period-model" class="nav-link" data-scroll-target="#problem-2-insurance-and-redistribution-in-a-two-period-model">Problem 2: Insurance and Redistribution in a Two-Period Model</a>
   <ul class="collapse">
   <li><a href="#part-a-1" id="toc-part-a-1" class="nav-link" data-scroll-target="#part-a-1">Part (a)</a></li>
   <li><a href="#part-b-1" id="toc-part-b-1" class="nav-link" data-scroll-target="#part-b-1">Part (b)</a></li>
   <li><a href="#part-c-1" id="toc-part-c-1" class="nav-link" data-scroll-target="#part-c-1">Part (c)</a></li>
+  <li><a href="#part-d-1" id="toc-part-d-1" class="nav-link" data-scroll-target="#part-d-1">Part (d)</a></li>
+  <li><a href="#part-e-1" id="toc-part-e-1" class="nav-link" data-scroll-target="#part-e-1">Part (e)</a></li>
   </ul></li>
-  <li><a href="#problem-6-two-period-model-with-progressive-taxation" id="toc-problem-6-two-period-model-with-progressive-taxation" class="nav-link" data-scroll-target="#problem-6-two-period-model-with-progressive-taxation">Problem 6: Two-Period Model with Progressive Taxation</a>
+  </ul></li>
+  <li><a href="#income-processes" id="toc-income-processes" class="nav-link" data-scroll-target="#income-processes">Income Processes</a>
+  <ul class="collapse">
+  <li><a href="#problem-3-income-process-identification" id="toc-problem-3-income-process-identification" class="nav-link" data-scroll-target="#problem-3-income-process-identification">Problem 3: Income Process Identification</a></li>
+  <li><a href="#problem-4-income-process-identification" id="toc-problem-4-income-process-identification" class="nav-link" data-scroll-target="#problem-4-income-process-identification">Problem 4: Income Process Identification</a></li>
+  <li><a href="#problem-5-identifying-a-permanent-transitory-process-with-persistent-transitory-shocks" id="toc-problem-5-identifying-a-permanent-transitory-process-with-persistent-transitory-shocks" class="nav-link" data-scroll-target="#problem-5-identifying-a-permanent-transitory-process-with-persistent-transitory-shocks">Problem 5: Identifying a Permanent-Transitory Process with Persistent Transitory Shocks</a></li>
+  <li><a href="#problem-6-heterogeneous-growth-rates-and-permanent-shocks" id="toc-problem-6-heterogeneous-growth-rates-and-permanent-shocks" class="nav-link" data-scroll-target="#problem-6-heterogeneous-growth-rates-and-permanent-shocks">Problem 6: Heterogeneous Growth Rates and Permanent Shocks</a>
   <ul class="collapse">
   <li><a href="#part-a-2" id="toc-part-a-2" class="nav-link" data-scroll-target="#part-a-2">Part (a)</a></li>
   <li><a href="#part-b-2" id="toc-part-b-2" class="nav-link" data-scroll-target="#part-b-2">Part (b)</a></li>
   <li><a href="#part-c-2" id="toc-part-c-2" class="nav-link" data-scroll-target="#part-c-2">Part (c)</a></li>
-  <li><a href="#part-d-1" id="toc-part-d-1" class="nav-link" data-scroll-target="#part-d-1">Part (d)</a></li>
+  <li><a href="#part-d-2" id="toc-part-d-2" class="nav-link" data-scroll-target="#part-d-2">Part (d)</a></li>
+  <li><a href="#part-e-2" id="toc-part-e-2" class="nav-link" data-scroll-target="#part-e-2">Part (e)</a></li>
   </ul></li>
-  <li><a href="#problem-7-insurance-and-redistribution-in-a-two-period-model" id="toc-problem-7-insurance-and-redistribution-in-a-two-period-model" class="nav-link" data-scroll-target="#problem-7-insurance-and-redistribution-in-a-two-period-model">Problem 7: Insurance and Redistribution in a Two-Period Model</a>
+  </ul></li>
+  <li><a href="#the-becker-tomes-model" id="toc-the-becker-tomes-model" class="nav-link" data-scroll-target="#the-becker-tomes-model">The Becker-Tomes Model</a>
+  <ul class="collapse">
+  <li><a href="#problem-7-borrowing-constraints-and-the-ige" id="toc-problem-7-borrowing-constraints-and-the-ige" class="nav-link" data-scroll-target="#problem-7-borrowing-constraints-and-the-ige">Problem 7: Borrowing Constraints and the IGE</a>
   <ul class="collapse">
   <li><a href="#part-a-3" id="toc-part-a-3" class="nav-link" data-scroll-target="#part-a-3">Part (a)</a></li>
   <li><a href="#part-b-3" id="toc-part-b-3" class="nav-link" data-scroll-target="#part-b-3">Part (b)</a></li>
   <li><a href="#part-c-3" id="toc-part-c-3" class="nav-link" data-scroll-target="#part-c-3">Part (c)</a></li>
-  <li><a href="#part-d-2" id="toc-part-d-2" class="nav-link" data-scroll-target="#part-d-2">Part (d)</a></li>
-  <li><a href="#part-e-1" id="toc-part-e-1" class="nav-link" data-scroll-target="#part-e-1">Part (e)</a></li>
+  <li><a href="#part-d-3" id="toc-part-d-3" class="nav-link" data-scroll-target="#part-d-3">Part (d)</a></li>
+  <li><a href="#part-e-3" id="toc-part-e-3" class="nav-link" data-scroll-target="#part-e-3">Part (e)</a></li>
   </ul></li>
-  <li><a href="#problem-8-identifying-a-permanent-transitory-process-with-persistent-transitory-shocks" id="toc-problem-8-identifying-a-permanent-transitory-process-with-persistent-transitory-shocks" class="nav-link" data-scroll-target="#problem-8-identifying-a-permanent-transitory-process-with-persistent-transitory-shocks">Problem 8: Identifying a Permanent-Transitory Process with Persistent Transitory Shocks</a></li>
-  <li><a href="#problem-9-becker-tomes-with-earnings-and-wealth-taxes" id="toc-problem-9-becker-tomes-with-earnings-and-wealth-taxes" class="nav-link" data-scroll-target="#problem-9-becker-tomes-with-earnings-and-wealth-taxes">Problem 9: Becker-Tomes with Earnings and Wealth Taxes</a>
+  <li><a href="#problem-8-efficiency-in-the-becker-tomes-model" id="toc-problem-8-efficiency-in-the-becker-tomes-model" class="nav-link" data-scroll-target="#problem-8-efficiency-in-the-becker-tomes-model">Problem 8: Efficiency in the Becker-Tomes Model</a>
   <ul class="collapse">
   <li><a href="#part-a-4" id="toc-part-a-4" class="nav-link" data-scroll-target="#part-a-4">Part (a)</a></li>
   <li><a href="#part-b-4" id="toc-part-b-4" class="nav-link" data-scroll-target="#part-b-4">Part (b)</a></li>
   <li><a href="#part-c-4" id="toc-part-c-4" class="nav-link" data-scroll-target="#part-c-4">Part (c)</a></li>
-  <li><a href="#part-d-3" id="toc-part-d-3" class="nav-link" data-scroll-target="#part-d-3">Part (d)</a></li>
+  <li><a href="#part-d-4" id="toc-part-d-4" class="nav-link" data-scroll-target="#part-d-4">Part (d)</a></li>
+  <li><a href="#part-e-4" id="toc-part-e-4" class="nav-link" data-scroll-target="#part-e-4">Part (e)</a></li>
+  <li><a href="#part-f-1" id="toc-part-f-1" class="nav-link" data-scroll-target="#part-f-1">Part (f)</a></li>
+  <li><a href="#part-g-1" id="toc-part-g-1" class="nav-link" data-scroll-target="#part-g-1">Part (g)</a></li>
+  </ul></li>
+  <li><a href="#problem-9-what-does-the-evidence-tell-us-income-and-direct-investment" id="toc-problem-9-what-does-the-evidence-tell-us-income-and-direct-investment" class="nav-link" data-scroll-target="#problem-9-what-does-the-evidence-tell-us-income-and-direct-investment">Problem 9: What Does the Evidence Tell Us? Income and Direct Investment</a>
+  <ul class="collapse">
+  <li><a href="#part-a-correlation-is-not-causation" id="toc-part-a-correlation-is-not-causation" class="nav-link" data-scroll-target="#part-a-correlation-is-not-causation">Part (a): Correlation is not causation</a></li>
+  <li><a href="#part-b-the-effect-of-income-when-families-are-constrained" id="toc-part-b-the-effect-of-income-when-families-are-constrained" class="nav-link" data-scroll-target="#part-b-the-effect-of-income-when-families-are-constrained">Part (b): The effect of income when families are constrained</a></li>
+  <li><a href="#part-c-direct-investment-for-unconstrained-families" id="toc-part-c-direct-investment-for-unconstrained-families" class="nav-link" data-scroll-target="#part-c-direct-investment-for-unconstrained-families">Part (c): Direct investment for unconstrained families</a></li>
+  <li><a href="#part-d-direct-investment-for-constrained-families" id="toc-part-d-direct-investment-for-constrained-families" class="nav-link" data-scroll-target="#part-d-direct-investment-for-constrained-families">Part (d): Direct investment for constrained families</a></li>
+  <li><a href="#part-e-crowd-in" id="toc-part-e-crowd-in" class="nav-link" data-scroll-target="#part-e-crowd-in">Part (e): Crowd-in</a></li>
+  </ul></li>
   </ul></li>
   </ul>
 </nav>
@@ -254,12 +262,17 @@ window.Quarto = {
 </header>
 
 
-<section id="problem-1-income-process-identification" class="level2">
-<h2 class="anchored" data-anchor-id="problem-1-income-process-identification">Problem 1: Income Process Identification</h2>
-<p>Consider the income process:</p>
-<p><span class="math display">\[y_{it} = \alpha_i + \xi_{it} + \varepsilon_{it}\]</span></p>
-<p>where <span class="math inline">\(\xi_{it} = \rho \xi_{it-1} + \eta_{it}\)</span> and <span class="math inline">\(\eta_{it}, \varepsilon_{it}\)</span> are iid with <span class="math inline">\(\mathbb{V}[\alpha_i] = \sigma_\alpha^2\)</span>, <span class="math inline">\(\mathbb{V}[\eta_{it}] = \sigma_\eta^2\)</span>, <span class="math inline">\(\mathbb{V}[\varepsilon_{it}] = \sigma_{\varepsilon,t}^2\)</span>.</p>
-<p>Use population moments to argue that the parameters <span class="math inline">\(\sigma_\alpha^2, \rho, \sigma_\eta^2, \sigma_{\varepsilon,t}^2\)</span> can be identified with panel data. Note that <span class="math inline">\(\sigma^2_{\varepsilon,t}\)</span> is specific to the age <span class="math inline">\(t\)</span>.</p>
+<p>Notation: throughout, <span class="math inline">\(\mathbb{V}(x)\)</span> is the variance of <span class="math inline">\(x\)</span> and <span class="math inline">\(\mathbb{C}(x,y)\)</span> is the covariance of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>.</p>
+<section id="insurance-and-redistribution" class="level1">
+<h1>Insurance and Redistribution</h1>
+<section id="problem-1-one-period-model-with-lognormal-income" class="level2">
+<h2 class="anchored" data-anchor-id="problem-1-one-period-model-with-lognormal-income">Problem 1: One-Period Model with Lognormal Income</h2>
+<p>Consider the following one period model:</p>
+<p><span class="math display">\[C_i = Y_i = \exp(\alpha_i + \varepsilon_i)\]</span></p>
+<p>where <span class="math inline">\(\varepsilon_i \sim \mathcal{N}(0, \sigma_{\varepsilon}^2)\)</span>, <span class="math inline">\(\alpha_i \sim \mathcal{N}(\mu, \sigma_\alpha^2)\)</span>. Suppose that <span class="math inline">\(\alpha_i\)</span> is known to each individual and <span class="math inline">\(\varepsilon_i\)</span> is income risk. Assume log utility s.t. <span class="math inline">\(V(\alpha_i) = \mathbb{E}[\log(C_i) | \alpha_i]\)</span>.</p>
+<section id="part-a" class="level3">
+<h3 class="anchored" data-anchor-id="part-a">Part (a)</h3>
+<p>Show that <span class="math inline">\(V(\alpha_i) = \alpha_i\)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -271,110 +284,6 @@ Solution
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><strong>Variance of income:</strong></p>
-<p><span class="math display">\[\mathbb{V}[y_{it}] = \sigma_\alpha^2 + \mathbb{V}(\xi_{it}) + \sigma_{\varepsilon,t}^2\]</span></p>
-<p><span class="math display">\[\mathbb{V}[y_{it+1}] = \sigma_\alpha^2 + \underbrace{\rho^2 \mathbb{V}(\xi_{it}) + \sigma_\eta^2}_{\mathbb{V}(\xi_{it+1})} + \sigma_{\varepsilon,t+1}^2\]</span></p>
-<p><strong>Covariances:</strong></p>
-<p><span class="math display">\[\mathcal{C}(y_{it}, y_{it+1}) = \sigma_\alpha^2 + \rho \mathbb{V}(\xi_{it})\]</span></p>
-<p><span class="math display">\[\mathcal{C}(y_{it}, y_{it+2}) = \sigma_\alpha^2 + \rho^2 \mathbb{V}(\xi_{it})\]</span></p>
-<p><span class="math display">\[\mathcal{C}(y_{it}, y_{it+3}) = \sigma_\alpha^2 + \rho^3 \mathbb{V}(\xi_{it})\]</span></p>
-<p><strong>Identification:</strong></p>
-<p><span class="math display">\[\rho = \frac{\mathcal{C}(y_{it}, y_{it+3}) - \mathcal{C}(y_{it}, y_{it+2})}{\mathcal{C}(y_{it}, y_{it+2}) - \mathcal{C}(y_{it}, y_{it+1})} = \frac{(\rho^3 - \rho^2) \mathbb{V}(\xi_{it})}{(\rho^2 - \rho) \mathbb{V}(\xi_{it})}\]</span></p>
-<p><span class="math display">\[\mathbb{V}(\xi_{it}) = \frac{\mathcal{C}(y_{it}, y_{it+2}) - \mathcal{C}(y_{it}, y_{it+1})}{\rho^2 - \rho}\]</span></p>
-<p><span class="math display">\[\sigma_\alpha^2 = \mathcal{C}(y_{it}, y_{it+1}) - \rho \mathbb{V}(\xi_{it})\]</span></p>
-<p><span class="math display">\[\sigma_{\varepsilon,t}^2 = \mathbb{V}[y_{it}] - \sigma_\alpha^2 - \mathbb{V}(\xi_{it}) \quad \text{for each } t\]</span></p>
-<p>Repeating the steps above starting from age <span class="math inline">\(t+1\)</span> (using <span class="math inline">\(\mathcal{C}(y_{it+1},y_{it+2})\)</span>, <span class="math inline">\(\mathcal{C}(y_{it+1},y_{it+3})\)</span>) identifies <span class="math inline">\(\mathbb{V}(\xi_{it+1})\)</span>, and hence <span class="math inline">\(\sigma^2_{\varepsilon,t+1}\)</span>. Since <span class="math inline">\(\mathbb{V}(\xi_{it+1}) = \rho^2\mathbb{V}(\xi_{it}) + \sigma^2_{\eta}\)</span>:</p>
-<p><span class="math display">\[\sigma_\eta^2 = \mathbb{V}(\xi_{it+1}) - \rho^2 \mathbb{V}(\xi_{it}) = \mathbb{V}[y_{it+1}] - \sigma_\alpha^2 - \rho^2 \mathbb{V}(\xi_{it}) - \sigma_{\varepsilon,t+1}^2\]</span></p>
-<p>Done.</p>
-</div>
-</div>
-</div>
-<hr>
-</section>
-<section id="problem-2-estimating-variance-from-data" class="level2">
-<h2 class="anchored" data-anchor-id="problem-2-estimating-variance-from-data">Problem 2: Estimating Variance from Data</h2>
-<p>Now suppose you are using the above identification arguments to get estimates of the income process from Question 1. As part of this you would like to estimate <span class="math inline">\(\mathbb{V}[y_{it}]\)</span> for each age <span class="math inline">\(t\)</span> in the data (variable name <code>AGE</code>). Write the missing line of code below.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>var_ests <span class="op">=</span> <span class="pp">@chain</span> data <span class="cf">begin</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># missing line!</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@combine</span> <span class="op">:</span>vary_t <span class="op">=</span> <span class="fu">var</span>(<span class="op">:</span>log_income)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>var_ests <span class="op">=</span> <span class="pp">@chain</span> data <span class="cf">begin</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">groupby</span>(<span class="op">:</span>AGE)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@combine</span> <span class="op">:</span>vary_t <span class="op">=</span> <span class="fu">var</span>(<span class="op">:</span>log_income)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</div>
-</div>
-<hr>
-</section>
-<section id="problem-3-income-process-identification" class="level2">
-<h2 class="anchored" data-anchor-id="problem-3-income-process-identification">Problem 3: Income Process Identification</h2>
-<p>Consider the income process:</p>
-<p><span class="math display">\[y_{it} = \alpha_i + \xi_{it} + \varepsilon_{it} + \theta \varepsilon_{i,t-1}\]</span></p>
-<p>where <span class="math inline">\(\xi_{it} = \rho \xi_{it-1} + \eta_{it}\)</span>, and <span class="math inline">\((\eta_{it}, \varepsilon_{it})\)</span> are iid with <span class="math inline">\(\mathbb{V}[\alpha_i] = \sigma_\alpha^2\)</span>, <span class="math inline">\(\mathbb{V}[\varepsilon_{it}] = \sigma_{\varepsilon}^2\)</span>, <span class="math inline">\(\mathbb{V}[\eta_{it}] = \sigma_\eta^2\)</span>.</p>
-<p>Use population moments to identify the parameters of the income process.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><strong>Variance of income:</strong></p>
-<p><span class="math display">\[\mathbb{V}[y_{it}] = \sigma_\alpha^2 + \mathbb{V}(\xi_{it}) + (1+\theta^2) \sigma_{\varepsilon}^2\]</span></p>
-<p><span class="math display">\[\mathcal{C}(y_{it}, y_{it+1}) = C_1 = \sigma_\alpha^2 + \rho \mathbb{V}(\xi_{it}) + \theta \sigma_{\varepsilon}^2\]</span></p>
-<p><span class="math display">\[\mathcal{C}(y_{it}, y_{it+2}) = C_2 = \sigma_\alpha^2 + \rho^2 \mathbb{V}(\xi_{it})\]</span></p>
-<p><span class="math display">\[\mathcal{C}(y_{it}, y_{it+s}) = C_s = \sigma_\alpha^2 + \rho^s \mathbb{V}(\xi_{it}) \quad \forall \, s &gt; 1\]</span></p>
-<p><strong>Identification:</strong></p>
-<p><span class="math display">\[\rho = \frac{C_4 - C_3}{C_3 - C_2} = \frac{\rho^4 - \rho^3}{\rho^3 - \rho^2}\]</span></p>
-<p><span class="math display">\[\mathbb{V}(\xi_{it}) = \frac{C_3 - C_2}{\rho^3 - \rho^2}, \quad \sigma_\alpha^2 = C_2 - \rho^2 \mathbb{V}(\xi_{it})\]</span></p>
-<p><span class="math display">\[\frac{(1+\theta^2)}{\theta} = \frac{\mathbb{V}(y_{it}) - \sigma_\alpha^2 - \mathbb{V}(\xi_{it})}{C_1 - \sigma_\alpha^2 - \rho \mathbb{V}(\xi_{it})}\]</span></p>
-<p><span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(\theta\)</span> is solution to quadratic.</p>
-<p><span class="math display">\[\Rightarrow \sigma_{\varepsilon}^2 = \frac{\mathbb{V}(y_{it}) - \sigma_\alpha^2 - \mathbb{V}(\xi_{it})}{(1+\theta^2)}\]</span></p>
-<p>Finally, repeating the steps from age <span class="math inline">\(t+1\)</span> identifies <span class="math inline">\(\mathbb{V}(\xi_{it+1})\)</span>, so <span class="math inline">\(\sigma_\eta^2 = \mathbb{V}(\xi_{it+1}) - \rho^2\mathbb{V}(\xi_{it})\)</span> (or, if <span class="math inline">\(\xi\)</span> is stationary, <span class="math inline">\(\sigma^2_\eta = (1-\rho^2)\mathbb{V}(\xi_{it})\)</span>).</p>
-<p>Done.</p>
-</div>
-</div>
-</div>
-<hr>
-</section>
-<section id="problem-4-one-period-model-with-lognormal-income" class="level2">
-<h2 class="anchored" data-anchor-id="problem-4-one-period-model-with-lognormal-income">Problem 4: One-Period Model with Lognormal Income</h2>
-<p>Consider the following one period model:</p>
-<p><span class="math display">\[C_i = Y_i = \exp(\alpha_i + \varepsilon_i)\]</span></p>
-<p>where <span class="math inline">\(\varepsilon_i \sim \mathcal{N}(0, \sigma_{\varepsilon}^2)\)</span>, <span class="math inline">\(\alpha_i \sim \mathcal{N}(\mu, \sigma_\alpha^2)\)</span>. Suppose that <span class="math inline">\(\alpha_i\)</span> is known to each individual and <span class="math inline">\(\varepsilon_i\)</span> is income risk. Assume log utility s.t. <span class="math inline">\(V(\alpha_i) = \mathbb{E}[\log(C_i) | \alpha_i]\)</span>.</p>
-<section id="part-a" class="level3">
-<h3 class="anchored" data-anchor-id="part-a">Part (a)</h3>
-<p>Show that <span class="math inline">\(V(\alpha_i) = \alpha_i\)</span>.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math display">\[V(\alpha_i) = \mathbb{E}[\log(C_i) | \alpha_i] = \mathbb{E}[\alpha_i + \varepsilon_i | \alpha_i] = \alpha_i\]</span></p>
 </div>
@@ -389,7 +298,7 @@ Solution
 <p><span class="math display">\[C_i^* = C^* = \exp(\mu + \frac{1}{2}(\sigma_{\varepsilon}^2 + \sigma_\alpha^2))\]</span></p>
 <p>Hint: if <span class="math inline">\(Z \sim \mathcal{N}(\mu, \sigma^2)\)</span>, <span class="math inline">\(\mathbb{E}[\exp(Z)] = \exp(\mu + \frac{1}{2}\sigma^2)\)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -398,7 +307,7 @@ Solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Since <span class="math inline">\(\alpha_i + \varepsilon_i \sim \mathcal{N}(\mu, \sigma_\alpha^2 + \sigma_{\varepsilon}^2)\)</span>, <span class="math inline">\(\int\exp(\alpha_{i}+\varepsilon_{i})di = \exp(\mu + \frac{1}{2}(\sigma_{\varepsilon}^2 + \sigma_\alpha^2))\)</span>.</p>
 <p>Planner’s FOC: <span class="math inline">\(\frac{1}{C_i} = \lambda \quad \forall \, i\)</span></p>
@@ -413,7 +322,7 @@ Solution
 <h3 class="anchored" data-anchor-id="part-c">Part (c)</h3>
 <p>Show that the certainty equivalent <span class="math inline">\(\overline{C}(\alpha_i)\)</span> that delivers <span class="math inline">\(V(\alpha_i)\)</span> is <span class="math inline">\(\overline{C}(\alpha_i) = \exp(\alpha_i)\)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -422,7 +331,7 @@ Solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(\overline{C}(\alpha_i)\)</span> solves</p>
 <p><span class="math display">\[\log(\overline{C}(\alpha_i)) = V(\alpha_i) = \alpha_i\]</span></p>
@@ -435,7 +344,7 @@ Solution
 <h3 class="anchored" data-anchor-id="part-d">Part (d)</h3>
 <p>Show that <span class="math inline">\(\overline{C} = \int \overline{C}(\alpha_{i})di = \exp(\mu + \frac{1}{2}\sigma^2_{\alpha})\)</span></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -444,7 +353,7 @@ Solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Since <span class="math inline">\(\alpha_i \sim \mathcal{N}(\mu, \sigma_\alpha^2)\)</span>,</p>
 <p><span class="math display">\[\overline{C} = \int \overline{C}(\alpha_i) di = \exp(\mu + \frac{1}{2}\sigma_\alpha^2)\]</span></p>
@@ -456,7 +365,7 @@ Solution
 <h3 class="anchored" data-anchor-id="part-e">Part (e)</h3>
 <p>Show that the planner’s objective is <span class="math inline">\(\mu\)</span> in the baseline and <span class="math inline">\(\mu + \frac{1}{2}(\sigma_{\varepsilon}^2 + \sigma_\alpha^2)\)</span> at the optimum.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -465,7 +374,7 @@ Solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Baseline: <span class="math inline">\(W = \int \log(C_i) = \int \log(\exp(\alpha_i + \varepsilon_i)) di = \mathbb{E}[\alpha_i + \varepsilon_i] = \mu\)</span></p>
 <p><span class="math display">\[W^* = \log(C^*) = \mu + \frac{1}{2}(\sigma_{\varepsilon}^2 + \sigma_\alpha^2)\]</span></p>
@@ -482,7 +391,7 @@ Solution
 </ol>
 <p>What is (1)? What is (2)? Which term represents the gains from insurance?</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -491,7 +400,7 @@ Solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li><p><span class="math inline">\(W^* - \log(\overline{C}) = \frac{1}{2}\sigma_{\varepsilon}^2 \leftarrow\)</span> <strong>Insurance</strong></p></li>
@@ -505,7 +414,7 @@ Solution
 <h3 class="anchored" data-anchor-id="part-g">Part (g)</h3>
 <p>Interpret this result.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -514,7 +423,7 @@ Interpretation
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(\sigma_{\varepsilon}^2\)</span> measures the variance in income coming from idiosyncratic risk that individuals face. Insurance eliminates this uncertainty.</p>
 <p><span class="math inline">\(\sigma_\alpha^2\)</span> measures the variance in income coming from permanent differences across individuals (ex-ante inequality). Redistribution addresses this component.</p>
@@ -524,198 +433,19 @@ Interpretation
 <hr>
 </section>
 </section>
-<section id="problem-5-two-period-becker-tomes-model" class="level2">
-<h2 class="anchored" data-anchor-id="problem-5-two-period-becker-tomes-model">Problem 5: Two-Period Becker-Tomes Model</h2>
-<p>Consider the 2-period Becker-Tomes model:</p>
-<p><span class="math display">\[\max_{C_1, C_2, X, A} U(C_1) + \beta U(C_2)\]</span></p>
-<p><span class="math display">\[\text{s.t.} \quad C_1 + \psi X + A / (1+r) \leq \Omega + T / (1+r)\]</span></p>
-<p><span class="math display">\[C_2 = A + wz X^\delta - T, \quad A \geq 0\]</span></p>
-<p>where <span class="math inline">\(T\)</span> is a lump-sum tax paid by generation 2 to generation 1.</p>
-<section id="part-a-1" class="level3">
-<h3 class="anchored" data-anchor-id="part-a-1">Part (a)</h3>
-<p>Show that if a household is not constrained, the value of <span class="math inline">\(T\)</span> does not affect any allocations of <span class="math inline">\(C_1, C_2, X\)</span> at the optimum. (Hint: try combining budget constraints).</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>If <span class="math inline">\(A &gt; 0\)</span> at the optimum, can combine to get:</p>
-<p><span class="math display">\[C_1 + C_2/(1+r) \leq \Omega + wz X^\delta/(1+r) - \psi X \quad (*)\]</span></p>
-<p>since the <span class="math inline">\(T/(1+r)\)</span> received in period 1 exactly offsets the present value of the <span class="math inline">\(T\)</span> paid in period 2. So the household solves:</p>
-<p><span class="math display">\[\max_{C_1, C_2, X} U(C_1) + \beta U(C_2) \quad \text{s.t.} \quad (*)\]</span></p>
-<p>Hence <span class="math inline">\(T\)</span> does not feature (as long as <span class="math inline">\(A\)</span> remains positive at the new optimum).</p>
-</div>
-</div>
-</div>
-</section>
-<section id="part-b-1" class="level3">
-<h3 class="anchored" data-anchor-id="part-b-1">Part (b)</h3>
-<p>Show that for constrained households:</p>
-<p><span class="math display">\[U'(C_1) = \beta\frac{\delta wz X^{\delta-1}}{\psi} U'(C_2) \quad \text{and} \quad (1+r) \leq \frac{\delta wz X^{\delta-1}}{\psi}\]</span></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>When <span class="math inline">\(A = 0\)</span>, solve:</p>
-<p><span class="math display">\[\max_{C_1, C_2} U(\Omega + T/(1+r) - \psi X) + \beta U(wz X^\delta - T)\]</span></p>
-<p>get</p>
-<p><span class="math display">\[\psi U'(\Omega + T/(1+r) - \psi X) = \beta \delta wz X^{\delta-1} U'(wz X^\delta - T)\]</span></p>
-<p><span class="math display">\[\Leftrightarrow U'(C_1) = \beta \frac{\delta wz X^{\delta-1}}{\psi} U'(C_2)\]</span></p>
-<p>Note that the marginal return (in assets) is</p>
-<p><span class="math display">\[-\frac{1}{1+r} U'(C_1) + \beta U'(C_2) \leq 0 \quad \Leftrightarrow (1+r) \leq \frac{\delta wz X^{\delta-1}}{\psi}\]</span></p>
-<p>where the equivalence substitutes the FOC for <span class="math inline">\(U'(C_1)\)</span> (if the marginal value were <span class="math inline">\(&gt; 0\)</span>, the household would optimally increase <span class="math inline">\(A\)</span> above 0).</p>
-</div>
-</div>
-</div>
-</section>
-<section id="part-c-1" class="level3">
-<h3 class="anchored" data-anchor-id="part-c-1">Part (c)</h3>
-<p>Consider a marginal increase in <span class="math inline">\(T\)</span>. What happens to the welfare of constrained vs unconstrained households?</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>If <span class="math inline">\(T \nearrow\)</span> marginally, change in welfare is</p>
-<p><span class="math display">\[u'(C_1) \frac{1}{(1+r)} - \beta u'(C_2) \geq 0\]</span></p>
-<p>for constrained households (by the envelope theorem), where the inequality follows from (b) and is strict when the constraint binds strictly.</p>
-<p>Since allocations of unconstrained households are unaffected by <span class="math inline">\(T\)</span> (part (a)) <span class="math inline">\(\Rightarrow\)</span> no welfare effect.</p>
-<p>Note: not clear if welfare of children <span class="math inline">\(\nearrow\)</span> in this intervention.</p>
-</div>
-</div>
-</div>
-<hr>
-</section>
-</section>
-<section id="problem-6-two-period-model-with-progressive-taxation" class="level2">
-<h2 class="anchored" data-anchor-id="problem-6-two-period-model-with-progressive-taxation">Problem 6: Two-Period Model with Progressive Taxation</h2>
-<p>For the same 2-period model, suppose budget constraints are now:</p>
-<p><span class="math display">\[C_1 + A/(1+r) + \psi X \leq \lambda_{1} \Omega^{1-\tau}\]</span></p>
-<p><span class="math display">\[C_2 = A + \lambda_2 (wz X^\delta)^{1-\tau}, \quad A \geq 0\]</span></p>
-<p>where <span class="math inline">\(\lambda_1\)</span> and <span class="math inline">\(\lambda_2\)</span> are chosen to balance budget in each period.</p>
-<section id="part-a-2" class="level3">
-<h3 class="anchored" data-anchor-id="part-a-2">Part (a)</h3>
-<p>Write the FOC for unconstrained households.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>For unconstrained:</p>
-<p><span class="math display">\[U'(C_1) = \beta(1+r)U'(C_2), \qquad (1+r) = \frac{\lambda_2 (1-\tau) \delta(w z)^{1-\tau} X^{\delta(1-\tau)-1}}{\psi}\]</span></p>
-</div>
-</div>
-</div>
-</section>
-<section id="part-b-2" class="level3">
-<h3 class="anchored" data-anchor-id="part-b-2">Part (b)</h3>
-<p>Recall that the planner would set, if possible, <span class="math inline">\((1+r) = \frac{\delta wz X^{\delta-1}}{\psi}\)</span> in each household <span class="math inline">\(i\)</span>. Can the equilibrium with taxation be efficient?</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Comparing to the condition <span class="math inline">\((1+r) = \frac{\delta wz X^{\delta-1}}{\psi}\)</span>,</p>
-<p>the private return to <span class="math inline">\(X\)</span> is now <span class="math inline">\(\lambda_2(1-\tau)(wzX^{\delta})^{-\tau}\)</span> times the social return. Except by coincidence this factor is not equal to one, so taxation distorts the choice between financial assets and human capital <span class="math inline">\(\Rightarrow\)</span> not efficient.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="part-c-2" class="level3">
-<h3 class="anchored" data-anchor-id="part-c-2">Part (c)</h3>
-<p>Explain, in words, the efficiency cost of progressive taxation in this model. (Hint: compare the household’s FOC to the planner’s).</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Redistribution reduces the incentives for parents to invest. <span class="math inline">\(\Rightarrow\)</span> An equity-efficiency tradeoff.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="part-d-1" class="level3">
-<h3 class="anchored" data-anchor-id="part-d-1">Part (d)</h3>
-<p>Assuming log utility, solve for <span class="math inline">\(X\)</span> when households are constrained. Comment on solution relative to Baseline.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><span class="math display">\[\max_X \log(\lambda_1 \Omega^{1-\tau} - \psi X) + \beta \log\left(\lambda_2 (wz X^\delta)^{1-\tau}\right)\]</span></p>
-<p><span class="math display">\[\Rightarrow \frac{\psi}{\lambda_1 \Omega^{1-\tau} - \psi X} = \frac{\beta (1-\tau) \delta}{X}\]</span></p>
-<p><span class="math display">\[\Leftrightarrow X = \frac{1}{\psi} \times \frac{\beta (1-\tau) \delta}{1 + \beta(1-\tau) \delta} \lambda_1 \Omega^{1-\tau}\]</span></p>
-<p><span class="math display">\[\Rightarrow \text{compared to } X = \frac{1}{\psi} \frac{\beta \delta}{1+\beta \delta} \Omega\]</span></p>
-<p>So taxation also distorts investment of constrained households: it lowers the share of period-1 resources invested, <span class="math inline">\(\frac{\beta(1-\tau)\delta}{1+\beta(1-\tau)\delta} &lt; \frac{\beta\delta}{1+\beta\delta}\)</span>, but for poor households it also raises those resources (<span class="math inline">\(\lambda_1\Omega^{1-\tau} &gt; \Omega\)</span> when <span class="math inline">\(\Omega\)</span> is low). The second effect could offset the distortion from incomplete markets, but this depends on parameters <span class="math inline">\((\lambda_1, \lambda_2, \tau)\)</span>.</p>
-</div>
-</div>
-</div>
-<hr>
-</section>
-</section>
-<section id="problem-7-insurance-and-redistribution-in-a-two-period-model" class="level2">
-<h2 class="anchored" data-anchor-id="problem-7-insurance-and-redistribution-in-a-two-period-model">Problem 7: Insurance and Redistribution in a Two-Period Model</h2>
+<section id="problem-2-insurance-and-redistribution-in-a-two-period-model" class="level2">
+<h2 class="anchored" data-anchor-id="problem-2-insurance-and-redistribution-in-a-two-period-model">Problem 2: Insurance and Redistribution in a Two-Period Model</h2>
 <p>Consider a two-period model in which income can take two values, <span class="math inline">\(y_{it}\in\{y_{L},y_{H}\}\)</span> with <span class="math inline">\(y_{L}&lt;y_{H}\)</span>. Let <span class="math inline">\(\pi\)</span> be the probability that an individual keeps the same income from <span class="math inline">\(t=1\)</span> to <span class="math inline">\(t=2\)</span>:</p>
 <p><span class="math display">\[\mathbb{P}[y_{i2}=y_{H}|y_{i1}=y_{H}] = \pi,\quad \mathbb{P}[y_{i2}=y_{L}|y_{i1}=y_{H}] = 1-\pi\]</span> <span class="math display">\[\mathbb{P}[y_{i2}=y_{L}|y_{i1}=y_{L}] = \pi,\quad \mathbb{P}[y_{i2}=y_{H}|y_{i1}=y_{L}] = 1-\pi\]</span></p>
 <p>Assume that <span class="math inline">\(c_{it} = y_{it}\)</span>, that utility is logarithmic, and that initial income is <span class="math inline">\(y_{L}\)</span> or <span class="math inline">\(y_{H}\)</span> with probability <span class="math inline">\(1/2\)</span> each. Define the value of each type <span class="math inline">\(\tau\in\{L,H\}\)</span> as</p>
 <p><span class="math display">\[V_{\tau} = \mathbb{E}\left[\log(c_{1}) + \beta\log(c_{2})\,|\,y_{1}=y_{\tau}\right]\]</span></p>
 <p>and the planner’s objective as <span class="math inline">\(W = \frac{1}{2}V_{L} + \frac{1}{2}V_{H}\)</span>. Let <span class="math inline">\(\Delta = y_{H}/y_{L}\)</span>.</p>
-<section id="part-a-3" class="level3">
-<h3 class="anchored" data-anchor-id="part-a-3">Part (a)</h3>
+<section id="part-a-1" class="level3">
+<h3 class="anchored" data-anchor-id="part-a-1">Part (a)</h3>
 <p>Show that</p>
 <p><span class="math display">\[V_{L} = (1+\beta)\log(y_{L}) + \beta(1-\pi)\log(\Delta),\qquad V_{H} = (1+\beta)\log(y_{H}) - \beta(1-\pi)\log(\Delta)\]</span></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -724,7 +454,7 @@ Solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math display">\[\begin{aligned}
 V_{L} &amp;= \log(y_{L}) + \beta\,\mathbb{E}[\log(y_{2})|y_{1}=y_{L}] \\
@@ -736,13 +466,13 @@ V_{L} &amp;= \log(y_{L}) + \beta\,\mathbb{E}[\log(y_{2})|y_{1}=y_{L}] \\
 </div>
 </div>
 </section>
-<section id="part-b-3" class="level3">
-<h3 class="anchored" data-anchor-id="part-b-3">Part (b)</h3>
+<section id="part-b-1" class="level3">
+<h3 class="anchored" data-anchor-id="part-b-1">Part (b)</h3>
 <p>Suppose the planner reallocates consumption in both periods so that everyone gets the same <span class="math inline">\(c_{1}\)</span> and <span class="math inline">\(c_{2}\)</span>. Show that</p>
 <p><span class="math display">\[c_{1} = c_{2} = \tfrac{1}{2}y_{L} + \tfrac{1}{2}y_{H}\]</span></p>
 <p>and that welfare at the planner’s allocation is <span class="math inline">\(W^* = V^*_{L} = V^*_{H} = (1+\beta)\log\left(\frac{y_{L}+y_{H}}{2}\right)\)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -751,7 +481,7 @@ Solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>In period 1, <span class="math inline">\(\mathbb{E}[y_{i1}] = \frac{1}{2}y_{L} + \frac{1}{2}y_{H}\)</span>, so the planner’s resource constraint gives <span class="math inline">\(c_{1} = (y_{L}+y_{H})/2\)</span>.</p>
 <p>In period 2,</p>
@@ -761,12 +491,12 @@ Solution
 </div>
 </div>
 </section>
-<section id="part-c-3" class="level3">
-<h3 class="anchored" data-anchor-id="part-c-3">Part (c)</h3>
+<section id="part-c-1" class="level3">
+<h3 class="anchored" data-anchor-id="part-c-1">Part (c)</h3>
 <p>Show that the certainty equivalents <span class="math inline">\((\bar{c}_{L},\bar{c}_{H})\)</span>, which deliver the same values as <span class="math inline">\((V_{L},V_{H})\)</span> if received in both periods, are</p>
 <p><span class="math display">\[\bar{c}_{L} = y_{L}\Delta^{\frac{\beta(1-\pi)}{1+\beta}},\qquad \bar{c}_{H} = y_{H}\Delta^{-\frac{\beta(1-\pi)}{1+\beta}}\]</span></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -775,7 +505,7 @@ Solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(\bar{c}_{L}\)</span> solves</p>
 <p><span class="math display">\[(1+\beta)\log(\bar{c}_{L}) = V_{L} = (1+\beta)\log(y_{L}) + \beta(1-\pi)\log(\Delta)\]</span></p>
@@ -784,14 +514,14 @@ Solution
 </div>
 </div>
 </section>
-<section id="part-d-2" class="level3">
-<h3 class="anchored" data-anchor-id="part-d-2">Part (d)</h3>
+<section id="part-d-1" class="level3">
+<h3 class="anchored" data-anchor-id="part-d-1">Part (d)</h3>
 <p>Define <span class="math inline">\(\bar{C} = \frac{1}{2}\bar{c}_{L} + \frac{1}{2}\bar{c}_{H}\)</span>. Recall that</p>
 <p><span class="math display">\[\mathcal{I} = W^* - (1+\beta)\log(\bar{C})\]</span></p>
 <p>is the insurance component of the welfare gain. Show that</p>
 <p><span class="math display">\[\mathcal{I} = (1+\beta)\log\left(\frac{1+\Delta}{\Delta^{\frac{\beta(1-\pi)}{1+\beta}} + \Delta^{\frac{1+\beta\pi}{1+\beta}}}\right)\]</span></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -800,7 +530,7 @@ Solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Write <span class="math inline">\(\bar{c}_{H}\)</span> in terms of <span class="math inline">\(y_{L}\)</span>: <span class="math inline">\(\bar{c}_{H} = y_{L}\Delta\cdot\Delta^{-\frac{\beta(1-\pi)}{1+\beta}} = y_{L}\Delta^{\frac{1+\beta\pi}{1+\beta}}\)</span>. Then</p>
 <p><span class="math display">\[\begin{aligned}
@@ -815,7 +545,7 @@ Solution
 <h3 class="anchored" data-anchor-id="part-e-1">Part (e)</h3>
 <p>What happens to this component as <span class="math inline">\(\pi\rightarrow 1\)</span>? As <span class="math inline">\(\beta\rightarrow 0\)</span>? Why?</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -824,7 +554,7 @@ Solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>In both cases the exponents converge to <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, so the denominator converges to <span class="math inline">\(1+\Delta\)</span> and <span class="math inline">\(\mathcal{I}\rightarrow 0\)</span>.</p>
 <ul>
@@ -834,19 +564,19 @@ Solution
 </div>
 </div>
 </div>
-<hr>
 </section>
 </section>
-<section id="problem-8-identifying-a-permanent-transitory-process-with-persistent-transitory-shocks" class="level2">
-<h2 class="anchored" data-anchor-id="problem-8-identifying-a-permanent-transitory-process-with-persistent-transitory-shocks">Problem 8: Identifying a Permanent-Transitory Process with Persistent Transitory Shocks</h2>
+</section>
+<section id="income-processes" class="level1">
+<h1>Income Processes</h1>
+<section id="problem-3-income-process-identification" class="level2">
+<h2 class="anchored" data-anchor-id="problem-3-income-process-identification">Problem 3: Income Process Identification</h2>
 <p>Consider the income process:</p>
-<p><span class="math display">\[y_{it} = p_{it} + \zeta_{it}\]</span></p>
-<p>where</p>
-<p><span class="math display">\[p_{it} = p_{it-1} + \eta_{it},\qquad \zeta_{it} = \rho\zeta_{it-1} + \varepsilon_{it}\]</span></p>
-<p>and <span class="math inline">\(\eta_{it}\)</span>, <span class="math inline">\(\varepsilon_{it}\)</span> are iid, independent of each other and of past values of <span class="math inline">\(p\)</span> and <span class="math inline">\(\zeta\)</span>, with <span class="math inline">\(\mathbb{V}[\eta_{it}] = \sigma^2_{\eta}\)</span> and <span class="math inline">\(\mathbb{V}[\varepsilon_{it}] = \sigma^2_{\varepsilon}\)</span>.</p>
-<p>Use population moments from panel data on income to show that this income process is identified. Hint: in addition to the usual covariances, calculate <span class="math inline">\(\mathbb{V}(y_{it+1})\)</span> and <span class="math inline">\(\mathbb{V}(y_{it+2})\)</span> in terms of <span class="math inline">\(\mathbb{V}(p_{it})\)</span>, <span class="math inline">\(\mathbb{V}(\zeta_{it})\)</span>, and the shocks at <span class="math inline">\(t+1\)</span> and <span class="math inline">\(t+2\)</span>.</p>
+<p><span class="math display">\[y_{it} = \alpha_i + \xi_{it} + \varepsilon_{it}\]</span></p>
+<p>where <span class="math inline">\(\xi_{it} = \rho \xi_{it-1} + \eta_{it}\)</span> and <span class="math inline">\(\eta_{it}, \varepsilon_{it}\)</span> are iid with <span class="math inline">\(\mathbb{V}[\alpha_i] = \sigma_\alpha^2\)</span>, <span class="math inline">\(\mathbb{V}[\eta_{it}] = \sigma_\eta^2\)</span>, <span class="math inline">\(\mathbb{V}[\varepsilon_{it}] = \sigma_{\varepsilon,t}^2\)</span>.</p>
+<p>Use population moments to argue that the parameters <span class="math inline">\(\sigma_\alpha^2, \rho, \sigma_\eta^2, \sigma_{\varepsilon,t}^2\)</span> can be identified with panel data. Note that <span class="math inline">\(\sigma^2_{\varepsilon,t}\)</span> is specific to the age <span class="math inline">\(t\)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -855,7 +585,83 @@ Solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Variance of income:</strong></p>
+<p><span class="math display">\[\mathbb{V}[y_{it}] = \sigma_\alpha^2 + \mathbb{V}(\xi_{it}) + \sigma_{\varepsilon,t}^2\]</span></p>
+<p><span class="math display">\[\mathbb{V}[y_{it+1}] = \sigma_\alpha^2 + \underbrace{\rho^2 \mathbb{V}(\xi_{it}) + \sigma_\eta^2}_{\mathbb{V}(\xi_{it+1})} + \sigma_{\varepsilon,t+1}^2\]</span></p>
+<p><strong>Covariances:</strong></p>
+<p><span class="math display">\[\mathbb{C}(y_{it}, y_{it+1}) = \sigma_\alpha^2 + \rho \mathbb{V}(\xi_{it})\]</span></p>
+<p><span class="math display">\[\mathbb{C}(y_{it}, y_{it+2}) = \sigma_\alpha^2 + \rho^2 \mathbb{V}(\xi_{it})\]</span></p>
+<p><span class="math display">\[\mathbb{C}(y_{it}, y_{it+3}) = \sigma_\alpha^2 + \rho^3 \mathbb{V}(\xi_{it})\]</span></p>
+<p><strong>Identification:</strong></p>
+<p><span class="math display">\[\rho = \frac{\mathbb{C}(y_{it}, y_{it+3}) - \mathbb{C}(y_{it}, y_{it+2})}{\mathbb{C}(y_{it}, y_{it+2}) - \mathbb{C}(y_{it}, y_{it+1})} = \frac{(\rho^3 - \rho^2) \mathbb{V}(\xi_{it})}{(\rho^2 - \rho) \mathbb{V}(\xi_{it})}\]</span></p>
+<p><span class="math display">\[\mathbb{V}(\xi_{it}) = \frac{\mathbb{C}(y_{it}, y_{it+2}) - \mathbb{C}(y_{it}, y_{it+1})}{\rho^2 - \rho}\]</span></p>
+<p><span class="math display">\[\sigma_\alpha^2 = \mathbb{C}(y_{it}, y_{it+1}) - \rho \mathbb{V}(\xi_{it})\]</span></p>
+<p><span class="math display">\[\sigma_{\varepsilon,t}^2 = \mathbb{V}[y_{it}] - \sigma_\alpha^2 - \mathbb{V}(\xi_{it}) \quad \text{for each } t\]</span></p>
+<p>Repeating the steps above starting from age <span class="math inline">\(t+1\)</span> (using <span class="math inline">\(\mathbb{C}(y_{it+1},y_{it+2})\)</span>, <span class="math inline">\(\mathbb{C}(y_{it+1},y_{it+3})\)</span>) identifies <span class="math inline">\(\mathbb{V}(\xi_{it+1})\)</span>, and hence <span class="math inline">\(\sigma^2_{\varepsilon,t+1}\)</span>. Since <span class="math inline">\(\mathbb{V}(\xi_{it+1}) = \rho^2\mathbb{V}(\xi_{it}) + \sigma^2_{\eta}\)</span>:</p>
+<p><span class="math display">\[\sigma_\eta^2 = \mathbb{V}(\xi_{it+1}) - \rho^2 \mathbb{V}(\xi_{it}) = \mathbb{V}[y_{it+1}] - \sigma_\alpha^2 - \rho^2 \mathbb{V}(\xi_{it}) - \sigma_{\varepsilon,t+1}^2\]</span></p>
+<p>Done.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="problem-4-income-process-identification" class="level2">
+<h2 class="anchored" data-anchor-id="problem-4-income-process-identification">Problem 4: Income Process Identification</h2>
+<p>Consider the income process:</p>
+<p><span class="math display">\[y_{it} = \alpha_i + \xi_{it} + \varepsilon_{it} + \theta \varepsilon_{i,t-1}\]</span></p>
+<p>where <span class="math inline">\(\xi_{it} = \rho \xi_{it-1} + \eta_{it}\)</span>, and <span class="math inline">\((\eta_{it}, \varepsilon_{it})\)</span> are iid with <span class="math inline">\(\mathbb{V}[\alpha_i] = \sigma_\alpha^2\)</span>, <span class="math inline">\(\mathbb{V}[\varepsilon_{it}] = \sigma_{\varepsilon}^2\)</span>, <span class="math inline">\(\mathbb{V}[\eta_{it}] = \sigma_\eta^2\)</span>.</p>
+<p>Use population moments to identify the parameters of the income process.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Variance of income:</strong></p>
+<p><span class="math display">\[\mathbb{V}[y_{it}] = \sigma_\alpha^2 + \mathbb{V}(\xi_{it}) + (1+\theta^2) \sigma_{\varepsilon}^2\]</span></p>
+<p><span class="math display">\[\mathbb{C}(y_{it}, y_{it+1}) = C_1 = \sigma_\alpha^2 + \rho \mathbb{V}(\xi_{it}) + \theta \sigma_{\varepsilon}^2\]</span></p>
+<p><span class="math display">\[\mathbb{C}(y_{it}, y_{it+2}) = C_2 = \sigma_\alpha^2 + \rho^2 \mathbb{V}(\xi_{it})\]</span></p>
+<p><span class="math display">\[\mathbb{C}(y_{it}, y_{it+s}) = C_s = \sigma_\alpha^2 + \rho^s \mathbb{V}(\xi_{it}) \quad \forall \, s &gt; 1\]</span></p>
+<p><strong>Identification:</strong></p>
+<p><span class="math display">\[\rho = \frac{C_4 - C_3}{C_3 - C_2} = \frac{\rho^4 - \rho^3}{\rho^3 - \rho^2}\]</span></p>
+<p><span class="math display">\[\mathbb{V}(\xi_{it}) = \frac{C_3 - C_2}{\rho^3 - \rho^2}, \quad \sigma_\alpha^2 = C_2 - \rho^2 \mathbb{V}(\xi_{it})\]</span></p>
+<p><span class="math display">\[\frac{(1+\theta^2)}{\theta} = \frac{\mathbb{V}(y_{it}) - \sigma_\alpha^2 - \mathbb{V}(\xi_{it})}{C_1 - \sigma_\alpha^2 - \rho \mathbb{V}(\xi_{it})}\]</span></p>
+<p><span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(\theta\)</span> is solution to quadratic.</p>
+<p><span class="math display">\[\Rightarrow \sigma_{\varepsilon}^2 = \frac{\mathbb{V}(y_{it}) - \sigma_\alpha^2 - \mathbb{V}(\xi_{it})}{(1+\theta^2)}\]</span></p>
+<p>Finally, repeating the steps from age <span class="math inline">\(t+1\)</span> identifies <span class="math inline">\(\mathbb{V}(\xi_{it+1})\)</span>, so <span class="math inline">\(\sigma_\eta^2 = \mathbb{V}(\xi_{it+1}) - \rho^2\mathbb{V}(\xi_{it})\)</span> (or, if <span class="math inline">\(\xi\)</span> is stationary, <span class="math inline">\(\sigma^2_\eta = (1-\rho^2)\mathbb{V}(\xi_{it})\)</span>).</p>
+<p>Done.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="problem-5-identifying-a-permanent-transitory-process-with-persistent-transitory-shocks" class="level2">
+<h2 class="anchored" data-anchor-id="problem-5-identifying-a-permanent-transitory-process-with-persistent-transitory-shocks">Problem 5: Identifying a Permanent-Transitory Process with Persistent Transitory Shocks</h2>
+<p>Consider the income process:</p>
+<p><span class="math display">\[y_{it} = p_{it} + \zeta_{it}\]</span></p>
+<p>where</p>
+<p><span class="math display">\[p_{it} = p_{it-1} + \eta_{it},\qquad \zeta_{it} = \rho\zeta_{it-1} + \varepsilon_{it}\]</span></p>
+<p>and <span class="math inline">\(\eta_{it}\)</span>, <span class="math inline">\(\varepsilon_{it}\)</span> are iid, independent of each other and of past values of <span class="math inline">\(p\)</span> and <span class="math inline">\(\zeta\)</span>, with <span class="math inline">\(\mathbb{V}[\eta_{it}] = \sigma^2_{\eta}\)</span> and <span class="math inline">\(\mathbb{V}[\varepsilon_{it}] = \sigma^2_{\varepsilon}\)</span>.</p>
+<p>Use population moments from panel data on income to show that this income process is identified. Hint: in addition to the usual covariances, calculate <span class="math inline">\(\mathbb{V}(y_{it+1})\)</span> and <span class="math inline">\(\mathbb{V}(y_{it+2})\)</span> in terms of <span class="math inline">\(\mathbb{V}(p_{it})\)</span>, <span class="math inline">\(\mathbb{V}(\zeta_{it})\)</span>, and the shocks at <span class="math inline">\(t+1\)</span> and <span class="math inline">\(t+2\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>Variances:</strong></p>
 <p><span class="math display">\[\begin{aligned}
@@ -865,9 +671,9 @@ Solution
 \end{aligned}\]</span></p>
 <p><strong>Covariances:</strong></p>
 <p><span class="math display">\[\begin{aligned}
-C_{1} &amp;= \mathcal{C}(y_{it},y_{it+1}) = \mathbb{V}(p_{it}) + \rho\mathbb{V}(\zeta_{it}) \\
-C_{2} &amp;= \mathcal{C}(y_{it},y_{it+2}) = \mathbb{V}(p_{it}) + \rho^2\mathbb{V}(\zeta_{it}) \\
-C_{3} &amp;= \mathcal{C}(y_{it},y_{it+3}) = \mathbb{V}(p_{it}) + \rho^3\mathbb{V}(\zeta_{it})
+C_{1} &amp;= \mathbb{C}(y_{it},y_{it+1}) = \mathbb{V}(p_{it}) + \rho\mathbb{V}(\zeta_{it}) \\
+C_{2} &amp;= \mathbb{C}(y_{it},y_{it+2}) = \mathbb{V}(p_{it}) + \rho^2\mathbb{V}(\zeta_{it}) \\
+C_{3} &amp;= \mathbb{C}(y_{it},y_{it+3}) = \mathbb{V}(p_{it}) + \rho^3\mathbb{V}(\zeta_{it})
 \end{aligned}\]</span></p>
 <p><strong>Identification:</strong> (assuming <span class="math inline">\(\rho\notin\{0,1\}\)</span> and <span class="math inline">\(\mathbb{V}(\zeta_{it})&gt;0\)</span>)</p>
 <p><span class="math display">\[\rho = \frac{C_{3}-C_{2}}{C_{2}-C_{1}} \left(= \frac{\rho^3-\rho^2}{\rho^2-\rho}\right),\qquad \mathbb{V}(\zeta_{it}) = \frac{C_{2}-C_{1}}{\rho^2-\rho},\qquad \mathbb{V}(p_{it}) = \mathbb{V}(y_{it}) - \mathbb{V}(\zeta_{it})\]</span></p>
@@ -884,16 +690,221 @@ B_{2} &amp;= \mathbb{V}(y_{it+1}) - \mathbb{V}(p_{it}) - \rho^2\mathbb{V}(\zeta_
 </div>
 <hr>
 </section>
-<section id="problem-9-becker-tomes-with-earnings-and-wealth-taxes" class="level2">
-<h2 class="anchored" data-anchor-id="problem-9-becker-tomes-with-earnings-and-wealth-taxes">Problem 9: Becker-Tomes with Earnings and Wealth Taxes</h2>
-<p>Consider the 2-period Becker-Tomes model:</p>
-<p><span class="math display">\[\max_{C_1, C_2, X, A} U(C_1) + \beta U(C_2)\]</span></p>
-<p><span class="math display">\[\text{s.t.} \quad C_1 + \psi X + A/(1+r) \leq \Omega\]</span></p>
-<p><span class="math display">\[C_2 = A + b + (1-\tau)wzX^{\delta}, \quad A \geq 0\]</span></p>
-<p>where <span class="math inline">\(\tau\)</span> is a constant marginal tax rate on earnings in period 2 and <span class="math inline">\(b\)</span> is a lump-sum transfer.</p>
-<section id="part-a-4" class="level3">
-<h3 class="anchored" data-anchor-id="part-a-4">Part (a)</h3>
-<p>Characterize the first order conditions for constrained and unconstrained households.</p>
+<section id="problem-6-heterogeneous-growth-rates-and-permanent-shocks" class="level2">
+<h2 class="anchored" data-anchor-id="problem-6-heterogeneous-growth-rates-and-permanent-shocks">Problem 6: Heterogeneous Growth Rates and Permanent Shocks</h2>
+<p>Suppose log earnings of person <span class="math inline">\(i\)</span> at age <span class="math inline">\(a\)</span> are <span class="math display">\[ y_{ia} = \alpha_{i} + \kappa_{i}(a - a_{0}) + p_{ia} + \varepsilon_{ia},\qquad p_{ia} = p_{i,a-1} + \eta_{ia},\]</span> where <span class="math inline">\((\alpha_{i},\kappa_{i})\)</span> are fixed at labor-market entry with <span class="math inline">\(\mathbb{V}(\kappa_{i}) = \sigma^2_{\kappa}\)</span>, and <span class="math inline">\(\eta_{ia}\)</span> and <span class="math inline">\(\varepsilon_{ia}\)</span> are i.i.d. over time with variances <span class="math inline">\(\sigma^2_{\eta}\)</span> and <span class="math inline">\(\sigma^2_{\varepsilon}\)</span>. All of <span class="math inline">\(\kappa_{i}\)</span>, <span class="math inline">\(\eta_{ia}\)</span>, and <span class="math inline">\(\varepsilon_{ia}\)</span> are independent of each other. This combines the “different growth rates” (HIP) model with the random walk (RIP) model. Let <span class="math inline">\(g_{ia} = y_{ia} - y_{i,a-1}\)</span> be earnings growth.</p>
+<section id="part-a-2" class="level3">
+<h3 class="anchored" data-anchor-id="part-a-2">Part (a)</h3>
+<p>Show that <span class="math inline">\(g_{ia} = \kappa_{i} + \eta_{ia} + \varepsilon_{ia} - \varepsilon_{i,a-1}\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\alpha_{i}\)</span> cancels, <span class="math inline">\(\kappa_{i}(a-a_{0}) - \kappa_{i}(a-1-a_{0}) = \kappa_{i}\)</span>, <span class="math inline">\(p_{ia} - p_{i,a-1} = \eta_{ia}\)</span>, and the transitory part contributes <span class="math inline">\(\varepsilon_{ia} - \varepsilon_{i,a-1}\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="part-b-2" class="level3">
+<h3 class="anchored" data-anchor-id="part-b-2">Part (b)</h3>
+<p>Write out <span class="math inline">\(g_{i,a-1}\)</span> and <span class="math inline">\(g_{i,a-2}\)</span>. For each of the pairs <span class="math inline">\((g_{ia},g_{ia})\)</span>, <span class="math inline">\((g_{ia},g_{i,a-1})\)</span>, and <span class="math inline">\((g_{ia},g_{i,a-2})\)</span>, list the terms the two growth rates have in common. Use this to show that <span class="math display">\[\mathbb{V}(g_{ia}) = \sigma^2_{\kappa} + \sigma^2_{\eta} + 2\sigma^2_{\varepsilon},\qquad \mathbb{C}(g_{ia},g_{i,a-1}) = \sigma^2_{\kappa} - \sigma^2_{\varepsilon},\qquad \mathbb{C}(g_{ia},g_{i,a-j}) = \sigma^2_{\kappa}\ \text{ for } j\geq 2.\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(g_{i,a-1} = \kappa_{i} + \eta_{i,a-1} + \varepsilon_{i,a-1} - \varepsilon_{i,a-2}\)</span> and <span class="math inline">\(g_{i,a-2} = \kappa_{i} + \eta_{i,a-2} + \varepsilon_{i,a-2} - \varepsilon_{i,a-3}\)</span>.</p>
+<ul>
+<li><span class="math inline">\((g_{ia},g_{ia})\)</span>: every term, so <span class="math inline">\(\mathbb{V}(g_{ia}) = \sigma^2_{\kappa} + \sigma^2_{\eta} + \sigma^2_{\varepsilon} + \sigma^2_{\varepsilon}\)</span>.</li>
+<li><span class="math inline">\((g_{ia},g_{i,a-1})\)</span>: <span class="math inline">\(\kappa_{i}\)</span>, and <span class="math inline">\(\varepsilon_{i,a-1}\)</span>, which enters <span class="math inline">\(g_{ia}\)</span> with a minus sign and <span class="math inline">\(g_{i,a-1}\)</span> with a plus sign. So <span class="math inline">\(\mathbb{C}(g_{ia},g_{i,a-1}) = \sigma^2_{\kappa} - \sigma^2_{\varepsilon}\)</span>.</li>
+<li><span class="math inline">\((g_{ia},g_{i,a-2})\)</span>: only <span class="math inline">\(\kappa_{i}\)</span>, so the covariance is <span class="math inline">\(\sigma^2_{\kappa}\)</span>. The same is true for any <span class="math inline">\(j\geq 2\)</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="part-c-2" class="level3">
+<h3 class="anchored" data-anchor-id="part-c-2">Part (c)</h3>
+<p>Show that the three parameters <span class="math inline">\((\sigma^2_{\kappa},\sigma^2_{\eta},\sigma^2_{\varepsilon})\)</span> are identified: write each one in terms of <span class="math inline">\(\mathbb{V}(g_{ia})\)</span>, <span class="math inline">\(\mathbb{C}(g_{ia},g_{i,a-1})\)</span>, and <span class="math inline">\(\mathbb{C}(g_{ia},g_{i,a-2})\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Work from the bottom up:</p>
+<p><span class="math display">\[\sigma^2_{\kappa} = \mathbb{C}(g_{ia},g_{i,a-2}),\qquad \sigma^2_{\varepsilon} = \sigma^2_{\kappa} - \mathbb{C}(g_{ia},g_{i,a-1}),\qquad \sigma^2_{\eta} = \mathbb{V}(g_{ia}) - \sigma^2_{\kappa} - 2\sigma^2_{\varepsilon}.\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="part-d-2" class="level3">
+<h3 class="anchored" data-anchor-id="part-d-2">Part (d)</h3>
+<p>In a panel, a researcher computes <span class="math inline">\(\widehat{\mathbb{V}}(g_{ia}) = 0.10\)</span>, <span class="math inline">\(\widehat{\mathbb{C}}(g_{ia},g_{i,a-1}) = -0.02\)</span>, and <span class="math inline">\(\widehat{\mathbb{C}}(g_{ia},g_{i,a-2}) = 0.01\)</span>. Estimate the three parameters.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\hat{\sigma}^2_{\kappa} = 0.01\)</span>, <span class="math inline">\(\hat{\sigma}^2_{\varepsilon} = 0.01 - (-0.02) = 0.03\)</span>, and <span class="math inline">\(\hat{\sigma}^2_{\eta} = 0.10 - 0.01 - 2\times 0.03 = 0.03\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="part-e-2" class="level3">
+<h3 class="anchored" data-anchor-id="part-e-2">Part (e)</h3>
+<p>A second researcher assumes there is no heterogeneity in growth rates (<span class="math inline">\(\sigma^2_{\kappa} = 0\)</span>, the RIP model) and uses only <span class="math inline">\(\mathbb{V}(g_{ia})\)</span> and <span class="math inline">\(\mathbb{C}(g_{ia},g_{i,a-1})\)</span>.</p>
+<ol type="1">
+<li>Under their model, <span class="math inline">\(\mathbb{V}(g_{ia}) = \sigma^2_{\eta} + 2\sigma^2_{\varepsilon}\)</span> and <span class="math inline">\(\mathbb{C}(g_{ia},g_{i,a-1}) = -\sigma^2_{\varepsilon}\)</span>. What are their estimates of <span class="math inline">\(\sigma^2_{\varepsilon}\)</span> and <span class="math inline">\(\sigma^2_{\eta}\)</span>, using the moments from part (d)?</li>
+<li>Compare with part (d). Do they overstate or understate the variance of permanent shocks? Why?</li>
+<li>What does this imply for their conclusions about the welfare gains from <strong>insurance</strong> relative to <strong>redistribution</strong>?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(\hat{\sigma}^2_{\varepsilon} = 0.02\)</span> and <span class="math inline">\(\hat{\sigma}^2_{\eta} = 0.10 - 2\times 0.02 = 0.06\)</span>.</li>
+<li>They estimate twice the true variance of permanent shocks (0.06 instead of 0.03). Differences in growth rates make earnings fan out over the life cycle, and a model without them can only explain this fanning out with permanent shocks. (This is the point of <span class="citation" data-cites="Guvenen2009">Guvenen (<a href="#ref-Guvenen2009" role="doc-biblioref">2009</a>)</span>: imposing RIP overstates the persistence and size of shocks.)</li>
+<li>Permanent shocks are risk that arrives during working life, so removing their effect is <strong>insurance</strong>. Differences in <span class="math inline">\(\kappa_{i}\)</span> that are known at entry are a matter of <strong>redistribution</strong>. The second researcher overstates the gains from insurance and understates the role of redistribution.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="the-becker-tomes-model" class="level1">
+<h1>The Becker-Tomes Model</h1>
+<section id="problem-7-borrowing-constraints-and-the-ige" class="level2">
+<h2 class="anchored" data-anchor-id="problem-7-borrowing-constraints-and-the-ige">Problem 7: Borrowing Constraints and the IGE</h2>
+<p>This problem is a close relative of the IGE derivation in the Becker-Tomes lecture, with one extra ingredient: the parent’s own human capital also helps the child (for example, parents with more education teach more at home).</p>
+<p>A parent has earnings <span class="math inline">\(Y_{p}\)</span>, log earnings <span class="math inline">\(y_{p} = \log(Y_{p})\)</span>, and no other wealth, so their wealth is <span class="math inline">\(\Omega = Y_{p}\)</span>. They solve <span class="math display">\[\max_{C_1, C_2, X, A'} \log(C_1) + \beta\log(C_2)\quad\text{s.t.}\quad C_1 + \psi X + \frac{A'}{1+r}\leq\Omega,\qquad C_2 = A' + wzY_{p}^{\gamma}X^{\delta},\]</span> where <span class="math inline">\(z &gt; 0\)</span> is the child’s ability, <span class="math inline">\(\gamma\in(0,1)\)</span>, and <span class="math inline">\(\delta\in(0,1)\)</span>. The child’s earnings are <span class="math inline">\(wzY_{p}^{\gamma}X^{\delta}\)</span>, so the child’s log earnings are <span class="math display">\[y_{c} = \log(w) + \log(z) + \gamma y_{p} + \delta\log(X).\]</span></p>
+<p>Ability is partly inherited, so <span class="math inline">\(\log(z)\)</span> is correlated with <span class="math inline">\(y_{p}\)</span>. Let <span class="math inline">\(\mathbb{V}(y_{p})\)</span> be the variance of parents’ log earnings and <span class="math inline">\(\mathbb{C}(\log z, y_{p})\)</span> the covariance between the child’s log ability and the parent’s log earnings. The IGE is <span class="math inline">\(\mathbb{C}(y_{c},y_{p})/\mathbb{V}(y_{p})\)</span>.</p>
+<p><strong>Useful facts.</strong> For constants <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> and random variables <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>: <span class="math inline">\(\mathbb{C}(a + bx, y) = b\,\mathbb{C}(x,y)\)</span>, <span class="math inline">\(\mathbb{C}(y,y) = \mathbb{V}(y)\)</span>, and <span class="math inline">\(\mathbb{C}(x + by, y) = \mathbb{C}(x,y) + b\,\mathbb{V}(y)\)</span>.</p>
+<section id="part-a-3" class="level3">
+<h3 class="anchored" data-anchor-id="part-a-3">Part (a)</h3>
+<p>Suppose families are <strong>not</strong> borrowing constrained. Substitute the budget constraints into the objective, take the first-order conditions for <span class="math inline">\(A'\)</span> and <span class="math inline">\(X\)</span>, and divide one by the other to show that <span class="math display">\[\frac{\delta wzY_{p}^{\gamma}X^{\delta-1}}{\psi} = 1+r\qquad\Rightarrow\qquad X^{*} = \left(\frac{\delta wzY_{p}^{\gamma}}{\psi(1+r)}\right)^{\frac{1}{1-\delta}}.\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Substituting, the parent maximizes <span class="math inline">\(\log\left(\Omega - \psi X - \frac{A'}{1+r}\right) + \beta\log\left(A' + wzY_{p}^{\gamma}X^{\delta}\right)\)</span>. The FOCs are</p>
+<p><span class="math display">\[A':\ \frac{1}{(1+r)C_1} = \frac{\beta}{C_2},\qquad X:\ \frac{\psi}{C_1} = \frac{\beta\delta wzY_{p}^{\gamma}X^{\delta-1}}{C_2}.\]</span></p>
+<p>Dividing the second by the first: <span class="math inline">\(\psi(1+r) = \delta wzY_{p}^{\gamma}X^{\delta-1}\)</span>. Solving, <span class="math inline">\(X^{\delta - 1} = \frac{\psi(1+r)}{\delta wzY_{p}^{\gamma}}\)</span>, so <span class="math inline">\(X^{*} = \left(\frac{\delta wzY_{p}^{\gamma}}{\psi(1+r)}\right)^{\frac{1}{1-\delta}}\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="part-b-3" class="level3">
+<h3 class="anchored" data-anchor-id="part-b-3">Part (b)</h3>
+<ol type="1">
+<li>Show that <span class="math inline">\(\log(X^{*}) = \frac{1}{1-\delta}\left[\log\left(\frac{\delta w}{\psi(1+r)}\right) + \log(z) + \gamma y_{p}\right]\)</span>.</li>
+<li>Substitute into the formula for <span class="math inline">\(y_{c}\)</span> to show that <span class="math inline">\(y_{c} = a_{u} + \frac{1}{1-\delta}\left(\log(z) + \gamma y_{p}\right)\)</span>, where <span class="math inline">\(a_{u}\)</span> is a constant. (Hint: <span class="math inline">\(1 + \frac{\delta}{1-\delta} = \frac{1}{1-\delta}\)</span>.)</li>
+<li>Use the useful facts to show that <span class="math display">\[\text{IGE}_{u} = \frac{1}{1-\delta}\left(\gamma + \frac{\mathbb{C}(\log z, y_{p})}{\mathbb{V}(y_{p})}\right).\]</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Take logs of <span class="math inline">\(X^{*}\)</span>, using <span class="math inline">\(\log(Y_{p}^{\gamma}) = \gamma y_{p}\)</span>.</li>
+<li><span class="math inline">\(y_{c} = \log(w) + \log(z) + \gamma y_{p} + \frac{\delta}{1-\delta}\left[\log\left(\frac{\delta w}{\psi(1+r)}\right) + \log(z) + \gamma y_{p}\right]\)</span>. Collecting terms, <span class="math inline">\(y_{c} = a_{u} + \frac{1}{1-\delta}\left(\log(z) + \gamma y_{p}\right)\)</span> with <span class="math inline">\(a_{u} = \log(w) + \frac{\delta}{1-\delta}\log\left(\frac{\delta w}{\psi(1+r)}\right)\)</span>.</li>
+<li><span class="math inline">\(\mathbb{C}(y_{c},y_{p}) = \frac{1}{1-\delta}\left(\mathbb{C}(\log z, y_{p}) + \gamma\,\mathbb{V}(y_{p})\right)\)</span>. Dividing by <span class="math inline">\(\mathbb{V}(y_{p})\)</span> gives the result.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="part-c-3" class="level3">
+<h3 class="anchored" data-anchor-id="part-c-3">Part (c)</h3>
+<p>Now suppose <strong>all</strong> families are borrowing constrained (<span class="math inline">\(A' = 0\)</span>).</p>
+<ol type="1">
+<li>Write the parent’s problem with <span class="math inline">\(A' = 0\)</span>, take the first-order condition for <span class="math inline">\(X\)</span>, and show that <span class="math inline">\(X^{c} = \kappa\,\Omega\)</span> with <span class="math inline">\(\kappa = \frac{\beta\delta}{\psi(1+\beta\delta)}\)</span>.</li>
+<li>Show that <span class="math inline">\(y_{c} = a_{c} + \log(z) + (\gamma + \delta)y_{p}\)</span>, where <span class="math inline">\(a_{c}\)</span> is a constant.</li>
+<li>Show that <span class="math display">\[\text{IGE}_{c} = \gamma + \delta + \frac{\mathbb{C}(\log z, y_{p})}{\mathbb{V}(y_{p})}.\]</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The parent maximizes <span class="math inline">\(\log(\Omega - \psi X) + \beta\log(wzY_{p}^{\gamma}) + \beta\delta\log(X)\)</span>. The FOC is <span class="math inline">\(\frac{\psi}{\Omega - \psi X} = \frac{\beta\delta}{X}\)</span>, so <span class="math inline">\(\psi X = \beta\delta(\Omega - \psi X)\)</span>, i.e.&nbsp;<span class="math inline">\(\psi X(1+\beta\delta) = \beta\delta\Omega\)</span>, which gives <span class="math inline">\(X^{c}\)</span>.</li>
+<li><span class="math inline">\(\log(X^{c}) = \log(\kappa) + y_{p}\)</span>, so <span class="math inline">\(y_{c} = \log(w) + \log(z) + \gamma y_{p} + \delta\log(\kappa) + \delta y_{p}\)</span>, with <span class="math inline">\(a_{c} = \log(w) + \delta\log(\kappa)\)</span>.</li>
+<li><span class="math inline">\(\mathbb{C}(y_{c},y_{p}) = \mathbb{C}(\log z, y_{p}) + (\gamma+\delta)\mathbb{V}(y_{p})\)</span>. Dividing by <span class="math inline">\(\mathbb{V}(y_{p})\)</span> gives the result.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="part-d-3" class="level3">
+<h3 class="anchored" data-anchor-id="part-d-3">Part (d)</h3>
+<ol type="1">
+<li>Use part (b) to write <span class="math inline">\(\gamma + \frac{\mathbb{C}(\log z, y_{p})}{\mathbb{V}(y_{p})}\)</span> in terms of <span class="math inline">\(\text{IGE}_{u}\)</span>, and substitute into part (c) to show that <span class="math inline">\(\text{IGE}_{c} = \delta + (1-\delta)\,\text{IGE}_{u}\)</span>.</li>
+<li>Show that <span class="math inline">\(\text{IGE}_{c} - \text{IGE}_{u} = \delta(1-\text{IGE}_{u})\)</span>, so the IGE is higher with constraints whenever <span class="math inline">\(\text{IGE}_{u} &lt; 1\)</span>.</li>
+<li>If <span class="math inline">\(\delta = 0.4\)</span> and <span class="math inline">\(\text{IGE}_{u} = 0.5\)</span>, what is <span class="math inline">\(\text{IGE}_{c}\)</span>?</li>
+<li>Explain in words why the IGE is higher when families are constrained.</li>
+</ol>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -906,17 +917,19 @@ Solution
 </div>
 <div id="callout-24" class="callout-24-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Unconstrained (<span class="math inline">\(A&gt;0\)</span>):</p>
-<p><span class="math display">\[U'(C_1) = \beta(1+r)U'(C_2),\qquad \frac{(1-\tau)\delta wzX^{\delta-1}}{\psi} = 1+r\]</span></p>
-<p>Constrained (<span class="math inline">\(A=0\)</span>):</p>
-<p><span class="math display">\[U'(C_1) = \beta\frac{(1-\tau)\delta wzX^{\delta-1}}{\psi}U'(C_2),\qquad (1+r) \leq \frac{(1-\tau)\delta wzX^{\delta-1}}{\psi}\]</span></p>
+<ol type="1">
+<li>From part (b), <span class="math inline">\(\gamma + \frac{\mathbb{C}(\log z, y_{p})}{\mathbb{V}(y_{p})} = (1-\delta)\,\text{IGE}_{u}\)</span>. Substituting into part (c), <span class="math inline">\(\text{IGE}_{c} = \delta + (1-\delta)\,\text{IGE}_{u}\)</span>.</li>
+<li><span class="math inline">\(\text{IGE}_{c} - \text{IGE}_{u} = \delta - \delta\,\text{IGE}_{u} = \delta(1-\text{IGE}_{u})\)</span>.</li>
+<li><span class="math inline">\(0.4 + 0.6\times 0.5 = 0.7\)</span>.</li>
+<li>When families are constrained, investment depends on the parent’s resources: richer parents invest more, so parent earnings raise child earnings through a <strong>resource</strong> channel (elasticity <span class="math inline">\(\delta\)</span>), on top of inherited ability and the direct effect of parents’ human capital (<span class="math inline">\(\gamma\)</span>).</li>
+</ol>
 </div>
 </div>
 </div>
 </section>
-<section id="part-b-4" class="level3">
-<h3 class="anchored" data-anchor-id="part-b-4">Part (b)</h3>
-<p>Are the investment choices of unconstrained households still efficient? Why or why not?</p>
+<section id="part-e-3" class="level3">
+<h3 class="anchored" data-anchor-id="part-e-3">Part (e)</h3>
+<p>In this version of the model, the IGE depends on <span class="math inline">\(\gamma\)</span> even when families are <strong>not</strong> constrained. Would a cash transfer to unconstrained parents raise their children’s earnings? What does this imply about using the IGE alone to test for borrowing constraints?</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -929,18 +942,22 @@ Solution
 </div>
 <div id="callout-25" class="callout-25-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>No.&nbsp;Efficiency requires</p>
-<p><span class="math display">\[\frac{\delta wzX^{\delta-1}}{\psi} = 1+r\]</span></p>
-<p>The tax reduces the private return to <span class="math inline">\(X\)</span> by the factor <span class="math inline">\((1-\tau)\)</span>, so unconstrained households invest less than is efficient.</p>
+<p>No.&nbsp;<span class="math inline">\(\gamma\)</span> captures the effect of the parent’s <strong>human capital</strong> (their earnings), not their money. A cash transfer raises <span class="math inline">\(\Omega\)</span> but not <span class="math inline">\(Y_{p}\)</span> in the child’s earnings, and unconstrained investment does not depend on <span class="math inline">\(\Omega\)</span>, so the child’s earnings do not change.</p>
+<p>So a high IGE does not by itself show that families are constrained: parent and child earnings can be linked through inherited ability and parents’ human capital even when everyone can borrow. To test for constraints we need variation in parental <strong>resources</strong> that is unrelated to ability and parental human capital, such as the quasi-experimental evidence from lecture 8 <span class="citation" data-cites="Dahl2012 Barr2022">(<a href="#ref-Dahl2012" role="doc-biblioref">Dahl and Lochner 2012</a>; <a href="#ref-Barr2022" role="doc-biblioref">Barr, Eggleston, and Smith 2022</a>)</span>.</p>
 </div>
 </div>
 </div>
+<hr>
 </section>
-<section id="part-c-4" class="level3">
-<h3 class="anchored" data-anchor-id="part-c-4">Part (c)</h3>
-<p>Suppose instead that the tax <span class="math inline">\(\tau\)</span> is levied on total wealth instead of just earnings, so that</p>
-<p><span class="math display">\[C_2 = b + (1-\tau)\left[A + wzX^{\delta}\right]\]</span></p>
-<p>Characterize the FOCs for households. How do they compare with the previous case?</p>
+</section>
+<section id="problem-8-efficiency-in-the-becker-tomes-model" class="level2">
+<h2 class="anchored" data-anchor-id="problem-8-efficiency-in-the-becker-tomes-model">Problem 8: Efficiency in the Becker-Tomes Model</h2>
+<p>Consider the two-period Becker-Tomes model. A parent with wealth <span class="math inline">\(\Omega\)</span> solves <span class="math display">\[\max_{C_1, C_2, X, A'} u(C_1) + \beta u(C_2)\quad\text{s.t.}\quad C_1 + \psi X + \frac{A'}{1+r}\leq\Omega,\qquad C_2 = A' + wzX^{\delta},\]</span> where <span class="math inline">\(z\)</span> is the child’s ability, <span class="math inline">\(\delta\in(0,1)\)</span>, and <span class="math inline">\(u\)</span> is increasing and concave.</p>
+<section id="part-a-4" class="level3">
+<h3 class="anchored" data-anchor-id="part-a-4">Part (a)</h3>
+<p>Suppose the parent can borrow (<span class="math inline">\(A'\)</span> can be negative). Substitute the budget constraints into the objective, so that the parent chooses only <span class="math inline">\(A'\)</span> and <span class="math inline">\(X\)</span>. Take the two first-order conditions and show that</p>
+<p><span class="math display">\[u'(C_1) = \beta(1+r)u'(C_2),\qquad \frac{\delta wzX^{\delta-1}}{\psi} = 1+r.\]</span></p>
+<p>Interpret the second condition. Does investment depend on <span class="math inline">\(\Omega\)</span>?</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -953,24 +970,23 @@ Solution
 </div>
 <div id="callout-26" class="callout-26-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>For unconstrained households, combine the budget constraints:</p>
-<p><span class="math display">\[C_1 + \frac{C_2}{(1+r)(1-\tau)} + \psi X \leq \Omega + \frac{b}{(1+r)(1-\tau)} + \frac{wzX^{\delta}}{1+r}\]</span></p>
-<p>so</p>
-<p><span class="math display">\[U'(C_1) = \beta(1+r)(1-\tau)U'(C_2),\qquad \frac{\delta wzX^{\delta-1}}{\psi} = 1+r\]</span></p>
-<p>For constrained households (<span class="math inline">\(A=0\)</span>):</p>
-<p><span class="math display">\[U'(C_1) = \beta\frac{(1-\tau)\delta wzX^{\delta-1}}{\psi}U'(C_2)\]</span></p>
-<p>Comparison:</p>
-<ul>
-<li>Unconstrained households’ investment is no longer distorted, since the tax hits financial assets and human capital equally. But they do transfer less to period 2 (to the child) relative to their own consumption.</li>
-<li>The distortion for constrained households is identical to the previous case.</li>
-</ul>
+<p>The parent maximizes <span class="math inline">\(u\left(\Omega - \psi X - \frac{A'}{1+r}\right) + \beta u\left(A' + wzX^{\delta}\right)\)</span>. The FOCs are</p>
+<p><span class="math display">\[A':\ \frac{1}{1+r}u'(C_1) = \beta u'(C_2),\qquad X:\ \psi u'(C_1) = \beta\delta wzX^{\delta-1}u'(C_2).\]</span></p>
+<p>The first is the Euler equation. Dividing the second by the first gives <span class="math inline">\(\psi(1+r) = \delta wzX^{\delta-1}\)</span>.</p>
+<p>The left-hand side of <span class="math inline">\(\frac{\delta wzX^{\delta-1}}{\psi} = 1+r\)</span> is the return on the last dollar invested in the child; the right-hand side is the return on a dollar saved. Parents invest until the two are equal. Investment depends only on <span class="math inline">\(z\)</span> and prices, not on <span class="math inline">\(\Omega\)</span>.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="part-d-3" class="level3">
-<h3 class="anchored" data-anchor-id="part-d-3">Part (d)</h3>
-<p>Does the planner still face an equity-efficiency trade-off?</p>
+<section id="part-b-4" class="level3">
+<h3 class="anchored" data-anchor-id="part-b-4">Part (b)</h3>
+<p>A planner chooses <span class="math inline">\(\{C_{i1}, C_{i2}, X_{i}\}\)</span> for every family <span class="math inline">\(i\)</span> to maximize <span class="math inline">\(\int\left(\mu_{i1}u(C_{i1}) + \mu_{i2}u(C_{i2})\right)di\)</span>, where <span class="math inline">\(\mu_{i1},\mu_{i2} &gt; 0\)</span> are welfare weights, subject to <span class="math display">\[\int C_{i1}\,di + \frac{1}{1+r}\int C_{i2}\,di \leq \int\Omega_{i}\,di + \frac{w}{1+r}\int z_{i}X_{i}^{\delta}\,di - \psi\int X_{i}\,di.\]</span> Let <span class="math inline">\(\lambda\)</span> be the multiplier on the resource constraint.</p>
+<ol type="1">
+<li>Show that the planner’s first-order conditions are <span class="math display">\[\mu_{i1}u'(C_{i1}) = \lambda,\qquad \mu_{i2}u'(C_{i2}) = \frac{\lambda}{1+r},\qquad \frac{\delta wz_{i}X_{i}^{\delta-1}}{\psi} = 1+r.\]</span></li>
+<li>Compare the planner’s choice of investment with the parent’s choice in part (a).</li>
+<li>Show that the planner’s consumption choices satisfy <span class="math inline">\(u'(C_{i1}) = \frac{\mu_{i2}}{\mu_{i1}}(1+r)u'(C_{i2})\)</span>. For what weights does this match the parent’s Euler equation?</li>
+<li>What do you conclude about the efficiency of the market outcome?</li>
+</ol>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -983,16 +999,310 @@ Solution
 </div>
 <div id="callout-27" class="callout-27-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Yes. The planner can increase the equality of consumption in period 2, but there is still an efficiency cost from the distortion in constrained households’ investment problem. Taxation may also reduce aggregate consumption in period 2 by distorting all households’ intertemporal Euler equation.</p>
+<ol type="1">
+<li>The Lagrangian is <span class="math inline">\(\int\left(\mu_{i1}u(C_{i1}) + \mu_{i2}u(C_{i2})\right)di + \lambda\left[\int\Omega_{i}di + \frac{w}{1+r}\int z_{i}X_{i}^{\delta}di - \psi\int X_{i}di - \int C_{i1}di - \frac{1}{1+r}\int C_{i2}di\right]\)</span>. Differentiating with respect to <span class="math inline">\(C_{i1}\)</span>, <span class="math inline">\(C_{i2}\)</span>, and <span class="math inline">\(X_{i}\)</span> gives <span class="math inline">\(\mu_{i1}u'(C_{i1}) = \lambda\)</span>, <span class="math inline">\(\mu_{i2}u'(C_{i2}) = \frac{\lambda}{1+r}\)</span>, and <span class="math inline">\(\lambda\left(\frac{\delta wz_{i}X_{i}^{\delta-1}}{1+r} - \psi\right) = 0\)</span>.</li>
+<li>They are identical: for any welfare weights, the planner chooses the same investment as the parent.</li>
+<li>Dividing the first FOC by the second, <span class="math inline">\(\frac{\mu_{i1}u'(C_{i1})}{\mu_{i2}u'(C_{i2})} = 1+r\)</span>, so <span class="math inline">\(u'(C_{i1}) = \frac{\mu_{i2}}{\mu_{i1}}(1+r)u'(C_{i2})\)</span>. This matches the Euler equation when <span class="math inline">\(\mu_{i2}/\mu_{i1} = \beta\)</span> (and the weights <span class="math inline">\(\mu_{i1}\)</span> are chosen so that the planner gives each family the consumption it chooses in the market).</li>
+<li>The market outcome is what the planner would choose for some set of weights, so it is <strong>Pareto efficient</strong>. A planner with different weights would choose a different distribution of consumption, but the same investment: the only role for policy is <strong>redistribution</strong>.</li>
+</ol>
 </div>
 </div>
 </div>
+</section>
+<section id="part-c-4" class="level3">
+<h3 class="anchored" data-anchor-id="part-c-4">Part (c)</h3>
+<p>Suppose the government gives a lump-sum transfer <span class="math inline">\(T\)</span> to an unconstrained parent, so wealth becomes <span class="math inline">\(\Omega + T\)</span>. Use part (a) to show that investment does not change. What happens to the transfer? What does this imply about the trade-off between equity and efficiency?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-28" class="callout-28-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> does not appear in the condition <span class="math inline">\(\frac{\delta wzX^{\delta-1}}{\psi} = 1+r\)</span>, so <span class="math inline">\(X\)</span> is unchanged. The transfer is split between <span class="math inline">\(C_1\)</span> and (through <span class="math inline">\(A'\)</span>) <span class="math inline">\(C_2\)</span>. Lump-sum transfers can redistribute without changing investment, so there is no equity-efficiency trade-off.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="part-d-4" class="level3">
+<h3 class="anchored" data-anchor-id="part-d-4">Part (d)</h3>
+<p>Now suppose bequests must be non-negative, <span class="math inline">\(A'\geq 0\)</span>, and consider a family for which the constraint binds (<span class="math inline">\(A' = 0\)</span>).</p>
+<ol type="1">
+<li>Write the parent’s problem with <span class="math inline">\(A' = 0\)</span> (so they choose only <span class="math inline">\(X\)</span>) and show that the first-order condition is <span class="math display">\[u'(C_1) = \beta\,\frac{\delta wzX^{\delta-1}}{\psi}\,u'(C_2).\]</span></li>
+<li>The constraint binds because the parent would like to <strong>borrow</strong>: at <span class="math inline">\(A' = 0\)</span>, the marginal value of lowering <span class="math inline">\(A'\)</span> is positive, <span class="math inline">\(\frac{1}{1+r}u'(C_1) - \beta u'(C_2) &gt; 0\)</span>. Substitute the FOC from step 1 into this inequality to show that <span class="math display">\[\frac{\delta wzX^{\delta-1}}{\psi} &gt; 1+r.\]</span></li>
+<li>Interpret: is investment too high or too low compared with the efficient level?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-29" class="callout-29-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The parent maximizes <span class="math inline">\(u(\Omega - \psi X) + \beta u(wzX^{\delta})\)</span>. The FOC is <span class="math inline">\(\psi u'(C_1) = \beta\delta wzX^{\delta-1}u'(C_2)\)</span>; divide by <span class="math inline">\(\psi\)</span>.</li>
+<li>Substituting, <span class="math inline">\(\frac{1}{1+r}\beta\frac{\delta wzX^{\delta-1}}{\psi}u'(C_2) - \beta u'(C_2) &gt; 0\)</span>. Dividing by <span class="math inline">\(\beta u'(C_2) &gt; 0\)</span> and rearranging gives the result.</li>
+<li>The return on the last dollar invested is higher than the return on saving. Since the return falls as <span class="math inline">\(X\)</span> rises, investment is <strong>below</strong> the efficient level: the family would invest more if it could borrow against the child’s future earnings.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="part-e-4" class="level3">
+<h3 class="anchored" data-anchor-id="part-e-4">Part (e)</h3>
+<p>Now suppose <span class="math inline">\(u(C) = \log(C)\)</span>.</p>
+<ol type="1">
+<li>Show that the constrained investment is <span class="math inline">\(X^{c} = \kappa\,\Omega\)</span> with <span class="math inline">\(\kappa = \frac{\beta\delta}{\psi(1+\beta\delta)}\)</span>.</li>
+<li>Recall from part (a) that unconstrained investment is <span class="math inline">\(X^{*}(z) = \left(\frac{\delta wz}{\psi(1+r)}\right)^{\frac{1}{1-\delta}}\)</span>. Since the return <span class="math inline">\(\frac{\delta wzX^{\delta-1}}{\psi}\)</span> falls as <span class="math inline">\(X\)</span> rises, the condition in part (d) holds exactly when <span class="math inline">\(X^{c} &lt; X^{*}(z)\)</span>. Show that this means the family is constrained if and only if <span class="math display">\[\Omega &lt; \overline{\Omega}(z) = \frac{1+\beta\delta}{\beta\delta}\,\psi X^{*}(z).\]</span></li>
+<li>Which families are constrained? Since <span class="math inline">\(X^{*}(z)\)</span> rises with <span class="math inline">\(z\)</span>, who loses most from borrowing constraints?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>With log utility the FOC from part (d) is <span class="math inline">\(\frac{\psi}{\Omega - \psi X} = \frac{\beta\delta wzX^{\delta-1}}{wzX^{\delta}} = \frac{\beta\delta}{X}\)</span>. So <span class="math inline">\(\psi X = \beta\delta(\Omega - \psi X)\)</span>, which gives <span class="math inline">\(X^{c} = \frac{\beta\delta}{\psi(1+\beta\delta)}\Omega\)</span>.</li>
+<li><span class="math inline">\(\kappa\Omega &lt; X^{*}(z)\ \Leftrightarrow\ \Omega &lt; X^{*}(z)/\kappa = \frac{1+\beta\delta}{\beta\delta}\psi X^{*}(z)\)</span>.</li>
+<li>Families with <strong>low wealth</strong> relative to their child’s ability. Since <span class="math inline">\(\overline{\Omega}(z)\)</span> rises with <span class="math inline">\(z\)</span>, high-ability children are constrained over a wider range of wealth: the losses are concentrated on <strong>high-ability children in poor families</strong>.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="part-f-1" class="level3">
+<h3 class="anchored" data-anchor-id="part-f-1">Part (f)</h3>
+<p>The government offers a constrained family a loan: it gives the parent <span class="math inline">\(b\)</span> in period 1 and collects <span class="math inline">\((1+r)b\)</span> from the child in period 2. This costs the government nothing in present value.</p>
+<ol type="1">
+<li>The family’s value is <span class="math inline">\(V(b) = \max_{X}\ u(\Omega + b - \psi X) + \beta u(wzX^{\delta} - (1+r)b)\)</span>. By the envelope theorem, we can find <span class="math inline">\(V'(0)\)</span> by differentiating with respect to <span class="math inline">\(b\)</span> while holding <span class="math inline">\(X\)</span> fixed. Show that <span class="math inline">\(V'(0) = u'(C_1) - \beta(1+r)u'(C_2)\)</span>.</li>
+<li>Use part (d) to show that <span class="math inline">\(V'(0) &gt; 0\)</span>. Is this a Pareto improvement?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-31" class="callout-31-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Holding <span class="math inline">\(X\)</span> fixed, <span class="math inline">\(b\)</span> raises <span class="math inline">\(C_1\)</span> one-for-one and lowers <span class="math inline">\(C_2\)</span> by <span class="math inline">\((1+r)\)</span>, so <span class="math inline">\(V'(0) = u'(C_1) - \beta(1+r)u'(C_2)\)</span>.</li>
+<li>From part (d), <span class="math inline">\(u'(C_1) = \beta\frac{\delta wzX^{\delta-1}}{\psi}u'(C_2)\)</span>, so <span class="math inline">\(V'(0) = \beta u'(C_2)\left[\frac{\delta wzX^{\delta-1}}{\psi} - (1+r)\right] &gt; 0\)</span>. The family gains, the government breaks even, and no one else is affected: a <strong>Pareto improvement</strong>. So when some families are constrained, the market outcome is <strong>inefficient</strong>, and policy can raise efficiency, not only redistribute.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="part-g-1" class="level3">
+<h3 class="anchored" data-anchor-id="part-g-1">Part (g)</h3>
+<p>In practice the government cannot observe <span class="math inline">\(z\)</span>, so it cannot tell who is constrained. Explain why targeting transfers on parental income helps, and why it is imperfect. Explain why a transfer to a constrained family can improve both equity and efficiency.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-32" class="callout-32-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Constrained families have low wealth, so income-targeted transfers reach many of them. But they also reach poor families whose children have low ability, who are not constrained: for them the transfer is only redistribution (it raises consumption, not investment). They also miss richer families with very high-ability children, who may still be constrained.</p>
+<p>A transfer to a constrained family reduces inequality (equity), and it raises investment toward the efficient level, where the return exceeds <span class="math inline">\(1+r\)</span>, so total resources rise (efficiency).</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="problem-9-what-does-the-evidence-tell-us-income-and-direct-investment" class="level2">
+<h2 class="anchored" data-anchor-id="problem-9-what-does-the-evidence-tell-us-income-and-direct-investment">Problem 9: What Does the Evidence Tell Us? Income and Direct Investment</h2>
+<p>Consider the two-period Becker-Tomes model with log utility. A parent has earnings <span class="math inline">\(Y_{p}\)</span>, log earnings <span class="math inline">\(y_{p} = \log(Y_{p})\)</span>, and no other wealth, so <span class="math inline">\(\Omega = Y_{p}\)</span>. They solve <span class="math display">\[\max_{C_1, C_2, X, A'} \log(C_1) + \beta\log(C_2)\quad\text{s.t.}\quad C_1 + \psi X + \frac{A'}{1+r}\leq\Omega,\qquad C_2 = A' + wzX^{\delta},\qquad A'\geq 0.\]</span> Recall that an unconstrained family invests <span class="math inline">\(X^{*}(z) = \left(\frac{\delta wz}{\psi(1+r)}\right)^{\frac{1}{1-\delta}}\)</span>, and a constrained family invests <span class="math inline">\(X^{c} = \kappa\,\Omega\)</span> with <span class="math inline">\(\kappa = \frac{\beta\delta}{\psi(1+\beta\delta)}\)</span>. The child’s log earnings (our measure of their skills) are <span class="math inline">\(y_{c} = \log(w) + \log(z) + \delta\log(X)\)</span>.</p>
+<p>Notation: <span class="math inline">\(\mathbb{V}(x)\)</span> is the variance of <span class="math inline">\(x\)</span> and <span class="math inline">\(\mathbb{C}(x,y)\)</span> is the covariance of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>.</p>
+<section id="part-a-correlation-is-not-causation" class="level3">
+<h3 class="anchored" data-anchor-id="part-a-correlation-is-not-causation">Part (a): Correlation is not causation</h3>
+<p>Suppose all families are unconstrained, so that (as in the lecture) <span class="math inline">\(y_{c} = a_{u} + \frac{1}{1-\delta}\log(z)\)</span> for a constant <span class="math inline">\(a_{u}\)</span>. Ability is partly inherited: <span class="math display">\[\log(z) = \lambda y_{p} + e,\qquad \lambda &gt; 0,\]</span> where <span class="math inline">\(e\)</span> is independent of <span class="math inline">\(y_{p}\)</span>.</p>
+<ol type="1">
+<li>Show that the OLS slope from regressing <span class="math inline">\(y_{c}\)</span> on <span class="math inline">\(y_{p}\)</span>, <span class="math inline">\(\frac{\mathbb{C}(y_{c},y_{p})}{\mathbb{V}(y_{p})}\)</span>, equals <span class="math inline">\(\frac{\lambda}{1-\delta} &gt; 0\)</span>.</li>
+<li>Now give a parent a cash transfer <span class="math inline">\(T\)</span>, so their wealth is <span class="math inline">\(\Omega + T\)</span>. What is the effect on the child’s log earnings?</li>
+<li>Why does the OLS slope not measure the causal effect of parental resources? Why do we need (quasi-)experimental variation in income, as in <span class="citation" data-cites="Dahl2012">Dahl and Lochner (<a href="#ref-Dahl2012" role="doc-biblioref">2012</a>)</span>?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-33" class="callout-33-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(y_{c} = a_{u} + \frac{\lambda}{1-\delta}y_{p} + \frac{1}{1-\delta}e\)</span>, so <span class="math inline">\(\mathbb{C}(y_{c},y_{p}) = \frac{\lambda}{1-\delta}\mathbb{V}(y_{p})\)</span> (since <span class="math inline">\(e\)</span> is independent of <span class="math inline">\(y_{p}\)</span>). Dividing by <span class="math inline">\(\mathbb{V}(y_{p})\)</span> gives the result.</li>
+<li>Zero. <span class="math inline">\(X^{*}(z)\)</span> does not depend on <span class="math inline">\(\Omega\)</span>, so <span class="math inline">\(y_{c}\)</span> does not change.</li>
+<li>Richer parents tend to have more able children, and ability raises the child’s earnings whatever the parents spend. The OLS slope picks up this inherited ability, so it is positive even though parental resources have no causal effect. To measure the causal effect we need changes in income that are unrelated to ability, such as the EITC expansions used by <span class="citation" data-cites="Dahl2012">Dahl and Lochner (<a href="#ref-Dahl2012" role="doc-biblioref">2012</a>)</span>.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="part-b-the-effect-of-income-when-families-are-constrained" class="level3">
+<h3 class="anchored" data-anchor-id="part-b-the-effect-of-income-when-families-are-constrained">Part (b): The effect of income when families are constrained</h3>
+<p>Now consider a constrained family that receives a cash transfer <span class="math inline">\(T\)</span> and remains constrained, so <span class="math inline">\(X = \kappa(\Omega + T)\)</span>.</p>
+<ol type="1">
+<li>Show that <span class="math inline">\(y_{c} = \log(w) + \log(z) + \delta\log(\kappa) + \delta\log(\Omega + T)\)</span>.</li>
+<li>Show that <span class="math inline">\(\frac{\partial y_{c}}{\partial T} = \frac{\delta}{\Omega + T}\)</span>. Is the effect larger for poorer or richer families?</li>
+<li><span class="citation" data-cites="Dahl2012">Dahl and Lochner (<a href="#ref-Dahl2012" role="doc-biblioref">2012</a>)</span> find that extra income raises children’s test scores, with larger effects for more disadvantaged families. Using parts (a) and (b), what does this suggest about the families in their sample? What does it imply about the efficiency of their investment?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-34" class="callout-34-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(\log(X) = \log(\kappa) + \log(\Omega + T)\)</span>; substitute into <span class="math inline">\(y_{c}\)</span>.</li>
+<li><span class="math inline">\(\frac{\partial}{\partial T}\delta\log(\Omega + T) = \frac{\delta}{\Omega + T}\)</span>. The effect is <strong>larger for poorer</strong> families (smaller <span class="math inline">\(\Omega\)</span>).</li>
+<li>Without constraints the effect would be zero (part a). A positive effect suggests the families are <strong>constrained</strong>, and the larger effects for disadvantaged families fit part (b). Constrained families invest less than is efficient (Problem 8), so transfers to them can raise efficiency as well as redistribute. (A caveat: income effects could also arise without constraints if parents value their child’s skills directly, as a consumption good.)</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="part-c-direct-investment-for-unconstrained-families" class="level3">
+<h3 class="anchored" data-anchor-id="part-c-direct-investment-for-unconstrained-families">Part (c): Direct investment for unconstrained families</h3>
+<p>A program gives a family <span class="math inline">\(g\)</span> units of investment for free (for example, home visiting or preschool). It is a perfect substitute for the parent’s own investment <span class="math inline">\(X\geq 0\)</span>, so the child’s earnings are <span class="math inline">\(wz(X+g)^{\delta}\)</span> and the parent pays only for <span class="math inline">\(X\)</span>.</p>
+<ol type="1">
+<li>Suppose the family is unconstrained. Show that the first-order condition for <span class="math inline">\(X\)</span> (when <span class="math inline">\(X &gt; 0\)</span>) is <span class="math inline">\(\frac{\delta wz(X+g)^{\delta-1}}{\psi} = 1+r\)</span>, so that <span class="math inline">\(X + g = X^{*}(z)\)</span>. If <span class="math inline">\(g &lt; X^{*}(z)\)</span>, what is the effect of the program on the child’s earnings?</li>
+<li>Now suppose <span class="math inline">\(g &gt; X^{*}(z)\)</span>. What does the parent choose? Does the program raise the child’s earnings? Is the resulting investment efficient?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-35" class="callout-35-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The parent’s problem is the same as before with <span class="math inline">\(X\)</span> replaced by <span class="math inline">\(X + g\)</span> in the child’s earnings, so the FOC is <span class="math inline">\(\frac{\delta wz(X+g)^{\delta-1}}{\psi} = 1+r\)</span>, which pins down total investment at <span class="math inline">\(X^{*}(z)\)</span>. With <span class="math inline">\(g &lt; X^{*}(z)\)</span>, the parent sets <span class="math inline">\(X = X^{*}(z) - g\)</span>: full <strong>crowd-out</strong>. The child’s earnings do not change; the family spends the savings on consumption and bequests.</li>
+<li>The parent would like <span class="math inline">\(X = X^{*}(z) - g &lt; 0\)</span>, but <span class="math inline">\(X\geq 0\)</span>, so they choose <span class="math inline">\(X = 0\)</span>. Total investment is <span class="math inline">\(g &gt; X^{*}(z)\)</span>, so the child’s earnings <strong>rise</strong>. But now the return on the last unit, <span class="math inline">\(\frac{\delta wzg^{\delta-1}}{\psi}\)</span>, is below <span class="math inline">\(1+r\)</span>: investment is <strong>above</strong> the efficient level.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="part-d-direct-investment-for-constrained-families" class="level3">
+<h3 class="anchored" data-anchor-id="part-d-direct-investment-for-constrained-families">Part (d): Direct investment for constrained families</h3>
+<p>Now suppose the family is constrained (<span class="math inline">\(A' = 0\)</span>) both before and after the program.</p>
+<ol type="1">
+<li>Write the parent’s problem with <span class="math inline">\(A' = 0\)</span> and show that the first-order condition for <span class="math inline">\(X\)</span> is <span class="math inline">\(\frac{\psi}{\Omega - \psi X} = \frac{\beta\delta}{X + g}\)</span>.</li>
+<li>Rearrange to show that <span class="math inline">\(\psi(1+\beta\delta)(X+g) = \beta\delta(\Omega + \psi g)\)</span>, and hence <span class="math display">\[X + g = \kappa\,(\Omega + \psi g).\]</span> (Hint: write <span class="math inline">\(\Omega - \psi X = (\Omega + \psi g) - \psi(X + g)\)</span>.)</li>
+<li>Compare with a cash transfer <span class="math inline">\(T = \psi g\)</span>. By how much does total investment rise? Is there crowd-out?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The parent maximizes <span class="math inline">\(\log(\Omega - \psi X) + \beta\log(wz) + \beta\delta\log(X + g)\)</span>. Differentiating with respect to <span class="math inline">\(X\)</span>: <span class="math inline">\(-\frac{\psi}{\Omega - \psi X} + \frac{\beta\delta}{X+g} = 0\)</span>.</li>
+<li>Cross-multiplying, <span class="math inline">\(\psi(X+g) = \beta\delta(\Omega - \psi X) = \beta\delta(\Omega + \psi g) - \beta\delta\psi(X+g)\)</span>. Collecting the <span class="math inline">\((X+g)\)</span> terms gives <span class="math inline">\(\psi(1+\beta\delta)(X+g) = \beta\delta(\Omega + \psi g)\)</span>, and dividing by <span class="math inline">\(\psi(1+\beta\delta)\)</span> gives the result.</li>
+<li>This is exactly the investment of a constrained family with wealth <span class="math inline">\(\Omega + \psi g\)</span>: the program is equivalent to a cash transfer of its market value <span class="math inline">\(\psi g\)</span>. Total investment rises by <span class="math inline">\(\kappa\psi g = \frac{\beta\delta}{1+\beta\delta}g &lt; g\)</span>, so there is <strong>partial crowd-out</strong>: the parent spends part of the freed-up resources on their own consumption.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="part-e-crowd-in" class="level3">
+<h3 class="anchored" data-anchor-id="part-e-crowd-in">Part (e): Crowd-in</h3>
+<p><span class="citation" data-cites="AttanasioColombia2020">Attanasio et al. (<a href="#ref-AttanasioColombia2020" role="doc-biblioref">2020</a>)</span> find that a home-visiting program in Colombia raised children’s skills, and that the effect worked through <strong>higher</strong> parental investment. Parts (c) and (d) say a program that only provides investment should crowd parental investment <strong>out</strong>.</p>
+<p>Suppose instead that the program raises the productivity of the parent’s investment (for example, by teaching parents how to play and read with their child), so the child’s earnings become <span class="math inline">\(wzAX^{\delta}\)</span> with <span class="math inline">\(A &gt; 1\)</span>.</p>
+<ol type="1">
+<li>Show that an unconstrained family’s investment becomes <span class="math inline">\(X^{*} = \left(\frac{\delta wzA}{\psi(1+r)}\right)^{\frac{1}{1-\delta}}\)</span>, which rises with <span class="math inline">\(A\)</span>.</li>
+<li>What does this suggest about how to interpret the evidence of crowd-in? What does a positive effect of a direct investment on skills tell us about the technology of skill formation?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-37" class="callout-37-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The FOC becomes <span class="math inline">\(\frac{\delta wzAX^{\delta-1}}{\psi} = 1+r\)</span>; solving gives the formula. Since the exponent <span class="math inline">\(\frac{1}{1-\delta}\)</span> is positive, <span class="math inline">\(X^{*}\)</span> rises with <span class="math inline">\(A\)</span>.</li>
+<li>Crowd-in suggests the program did more than add resources: it changed the return to parents’ own investment (through information, skills, or complementarity between the program and parents’ time). In that case even unconstrained parents invest more. A positive effect of direct investment on skills tells us that investment is <strong>productive</strong> (the technology), but the size of the effect also depends on how parents respond, which depends on constraints and on what the program changes.</li>
+</ol>
+</div>
+</div>
+</div>
+
 
 
 </section>
 </section>
+</section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-AttanasioColombia2020" class="csl-entry" role="listitem">
+Attanasio, Orazio, Sarah Cattan, Emla Fitzsimons, Costas Meghir, and Marta Rubio-Codina. 2020. <span>“Estimating the Production Function for Human Capital: Results from a Randomized Controlled Trial in <span>Colombia</span>.”</span> <em>The American Economic Review</em> 110 (1): 48–85. <a href="https://doi.org/10.1257/aer.20150183">https://doi.org/10.1257/aer.20150183</a>.
+</div>
+<div id="ref-Barr2022" class="csl-entry" role="listitem">
+Barr, Andrew, Jonathan Eggleston, and Alexander A. Smith. 2022. <span>“Investing in Infants: The Lasting Effects of Cash Transfers to New Families.”</span> <em>The Quarterly Journal of Economics</em>, no. 4: 2539–83. <a href="https://doi.org/10.1093/qje/qjac023">https://doi.org/10.1093/qje/qjac023</a>.
+</div>
+<div id="ref-Dahl2012" class="csl-entry" role="listitem">
+Dahl, Gordon B., and Lance Lochner. 2012. <span>“The Impact of Family Income on Child Achievement: Evidence from the Earned Income Tax Credit.”</span> <em>The American Economic Review</em>, no. 5: 1927–56. <a href="https://doi.org/10.1257/aer.102.5.1927">https://doi.org/10.1257/aer.102.5.1927</a>.
+</div>
+<div id="ref-Guvenen2009" class="csl-entry" role="listitem">
+Guvenen, Fatih. 2009. <span>“An Empirical Investigation of Labor Income Processes.”</span> <em>Review of Economic Dynamics</em>, no. 1: 58–79. <a href="https://doi.org/10.1016/j.red.2008.06.004">https://doi.org/10.1016/j.red.2008.06.004</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {

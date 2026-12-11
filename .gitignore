@@ -19,8 +19,12 @@ docs/assignments/final_exam_nosolutions.html
 docs/assignments/final_exam.html
 docs/assignments/final_exam.pdf
 assignments/midterm*.qmd
+assignments/midterm*.png
+assignments/midterm*.pdf
 docs/assignments/midterm*
 assignments/*-solutions.qmd
 assignments/final_exam*.qmd
 docs/assignments/*-solutions*
 docs/assignments/final_exam*
+assignments/final2026*
+docs/assignments/final2026*
