@@ -423,9 +423,88 @@ A second researcher assumes there is no heterogeneity in growth rates ($\sigma^2
 3. Permanent shocks are risk that arrives during working life, so removing their effect is **insurance**. Differences in $\kappa_{i}$ that are known at entry are a matter of **redistribution**. The second researcher overstates the gains from insurance and understates the role of redistribution.
 :::
 
+# Intergenerational Mobility
+
+## Problem 7: Attenuation Bias in the IGE
+
+Let $x_{i}$ be the parent's **permanent** log income, with $\mathbb{V}(x_{i}) = \sigma^2_{p}$, and let the child's log income be
+$$Y_{i} = \alpha + \beta x_{i} + \varepsilon_{i},\qquad \mathbb{C}(x_{i},\varepsilon_{i}) = 0,$$
+so $\beta$ is the IGE we want to estimate. We do not observe $x_{i}$. Instead, in each year $t$ we observe parent income
+$$y_{p,it} = x_{i} + \nu_{it},$$
+where $\nu_{it}$ is a transitory shock with mean zero and variance $\sigma^2_{\nu}$, i.i.d. across years and independent of $x_{i}$ and $\varepsilon_{i}$. A researcher averages parent income over $T$ years,
+$$\bar{y}_{p,i} = \frac{1}{T}\sum_{t=1}^{T}y_{p,it},$$
+and regresses $Y_{i}$ on $\bar{y}_{p,i}$. Recall that the OLS slope converges to the covariance of the outcome with the regressor divided by the variance of the regressor:
+$$\text{plim}\ \hat{\beta} = \frac{\mathbb{C}(Y_{i},\bar{y}_{p,i})}{\mathbb{V}(\bar{y}_{p,i})}.$$
+
+### Part (a)
+
+Show that $\bar{y}_{p,i} = x_{i} + \bar{\nu}_{i}$, where $\bar{\nu}_{i} = \frac{1}{T}\sum_{t=1}^{T}\nu_{it}$, and that $\mathbb{V}(\bar{\nu}_{i}) = \sigma^2_{\nu}/T$.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+$\bar{y}_{p,i} = \frac{1}{T}\sum_{t}(x_{i} + \nu_{it}) = x_{i} + \frac{1}{T}\sum_{t}\nu_{it} = x_{i} + \bar{\nu}_{i}$, since $x_{i}$ is the same every year.
+
+Because the $\nu_{it}$ are independent across years, the variance of the sum is the sum of the variances:
+$$\mathbb{V}(\bar{\nu}_{i}) = \frac{1}{T^2}\sum_{t=1}^{T}\mathbb{V}(\nu_{it}) = \frac{1}{T^2}\times T\sigma^2_{\nu} = \frac{\sigma^2_{\nu}}{T}.$$
+:::
+
+### Part (b)
+
+Show that $\mathbb{C}(Y_{i},\bar{y}_{p,i}) = \beta\sigma^2_{p}$ and $\mathbb{V}(\bar{y}_{p,i}) = \sigma^2_{p} + \sigma^2_{\nu}/T$. Conclude that
+$$\text{plim}\ \hat{\beta} = \beta\,\lambda_{T},\qquad \lambda_{T} = \frac{\sigma^2_{p}}{\sigma^2_{p} + \sigma^2_{\nu}/T}.$$
+
+::: {.callout-note collapse="true"}
+## Solution
+
+$\mathbb{C}(Y_{i},\bar{y}_{p,i}) = \mathbb{C}(\alpha + \beta x_{i} + \varepsilon_{i},\ x_{i} + \bar{\nu}_{i}) = \beta\,\mathbb{V}(x_{i}) = \beta\sigma^2_{p}$, since $\varepsilon_{i}$ and $\bar{\nu}_{i}$ are uncorrelated with each other and with $x_{i}$.
+
+$\mathbb{V}(\bar{y}_{p,i}) = \mathbb{V}(x_{i}) + \mathbb{V}(\bar{\nu}_{i}) = \sigma^2_{p} + \sigma^2_{\nu}/T$, since $x_{i}$ and $\bar{\nu}_{i}$ are independent.
+
+Taking the ratio gives $\text{plim}\ \hat{\beta} = \beta\lambda_{T}$. The term $\lambda_{T}$ is called the **reliability ratio**: the share of the variance of measured parent income that comes from permanent income.
+:::
+
+### Part (c)
+
+Is $\lambda_{T}$ greater or less than one? In which direction is $\hat{\beta}$ biased? Would the researcher overstate or understate intergenerational mobility?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+$\lambda_{T} < 1$ whenever $\sigma^2_{\nu} > 0$, so $\hat{\beta}$ is biased **towards zero** (attenuation bias). The researcher finds a weaker link between parent and child income than there really is, so they **overstate** mobility.
+:::
+
+### Part (d)
+
+Suppose the true IGE is $\beta = 0.5$ and transitory shocks are as variable as permanent income, $\sigma^2_{\nu} = \sigma^2_{p}$. What is $\text{plim}\ \hat{\beta}$ when the researcher uses a single year of parent income ($T = 1$)? When they average over $T = 4$ years? What happens as $T\rightarrow\infty$?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+- $T = 1$: $\lambda_{1} = \frac{1}{1+1} = \frac{1}{2}$, so $\text{plim}\ \hat{\beta} = 0.25$: the IGE is cut in half.
+- $T = 4$: $\lambda_{4} = \frac{1}{1 + 1/4} = \frac{4}{5}$, so $\text{plim}\ \hat{\beta} = 0.4$.
+- As $T\rightarrow\infty$, $\sigma^2_{\nu}/T\rightarrow 0$, so $\lambda_{T}\rightarrow 1$ and $\text{plim}\ \hat{\beta}\rightarrow 0.5$: averaging over many years removes the bias.
+
+This is why early estimates based on one year of parent income found IGEs around 0.2-0.4, while estimates that average over many years find around 0.6 [@mazumder2005].
+:::
+
+### Part (e)
+
+Now suppose the **child's** income is also measured with transitory noise: we observe $\tilde{Y}_{i} = Y_{i} + u_{i}$, where $u_{i}$ is independent of everything else. Show that regressing $\tilde{Y}_{i}$ on $\bar{y}_{p,i}$ gives the same probability limit as in part (b). Why does noise in the child's income not bias the estimate, while noise in the parent's income does?
+
+::: {.callout-note collapse="true"}
+## Solution
+
+$\mathbb{C}(\tilde{Y}_{i},\bar{y}_{p,i}) = \mathbb{C}(Y_{i},\bar{y}_{p,i}) + \mathbb{C}(u_{i},\bar{y}_{p,i}) = \beta\sigma^2_{p} + 0$, and the denominator $\mathbb{V}(\bar{y}_{p,i})$ is unchanged, so $\text{plim}\ \hat{\beta} = \beta\lambda_{T}$ as before.
+
+Noise in the **outcome** just adds to the error term: it makes the estimate less precise but does not change the covariance with the regressor. Noise in the **regressor** inflates its variance (the denominator) without adding to the covariance (the numerator), which pushes the slope towards zero.
+:::
+
+---
+
 # The Becker-Tomes Model
 
-## Problem 7: Borrowing Constraints and the IGE
+## Problem 8: Borrowing Constraints and the IGE
 
 This problem is a close relative of the IGE derivation in the Becker-Tomes lecture, with one extra ingredient: the parent's own human capital also helps the child (for example, parents with more education teach more at home).
 
@@ -515,7 +594,7 @@ So a high IGE does not by itself show that families are constrained: parent and 
 
 ---
 
-## Problem 8: Efficiency in the Becker-Tomes Model
+## Problem 9: Efficiency in the Becker-Tomes Model
 
 Consider the two-period Becker-Tomes model. A parent with wealth $\Omega$ solves
 $$\max_{C_1, C_2, X, A'} u(C_1) + \beta u(C_2)\quad\text{s.t.}\quad C_1 + \psi X + \frac{A'}{1+r}\leq\Omega,\qquad C_2 = A' + wzX^{\delta},$$
@@ -635,7 +714,7 @@ A transfer to a constrained family reduces inequality (equity), and it raises in
 
 ---
 
-## Problem 9: What Does the Evidence Tell Us? Income and Direct Investment
+## Problem 10: What Does the Evidence Tell Us? Income and Direct Investment
 
 Consider the two-period Becker-Tomes model with log utility. A parent has earnings $Y_{p}$, log earnings $y_{p} = \log(Y_{p})$, and no other wealth, so $\Omega = Y_{p}$. They solve
 $$\max_{C_1, C_2, X, A'} \log(C_1) + \beta\log(C_2)\quad\text{s.t.}\quad C_1 + \psi X + \frac{A'}{1+r}\leq\Omega,\qquad C_2 = A' + wzX^{\delta},\qquad A'\geq 0.$$
@@ -674,7 +753,7 @@ Now consider a constrained family that receives a cash transfer $T$ and remains 
 
 1. $\log(X) = \log(\kappa) + \log(\Omega + T)$; substitute into $y_{c}$.
 2. $\frac{\partial}{\partial T}\delta\log(\Omega + T) = \frac{\delta}{\Omega + T}$. The effect is **larger for poorer** families (smaller $\Omega$).
-3. Without constraints the effect would be zero (part a). A positive effect suggests the families are **constrained**, and the larger effects for disadvantaged families fit part (b). Constrained families invest less than is efficient (Problem 8), so transfers to them can raise efficiency as well as redistribute. (A caveat: income effects could also arise without constraints if parents value their child's skills directly, as a consumption good.)
+3. Without constraints the effect would be zero (part a). A positive effect suggests the families are **constrained**, and the larger effects for disadvantaged families fit part (b). Constrained families invest less than is efficient (Problem 9), so transfers to them can raise efficiency as well as redistribute. (A caveat: income effects could also arise without constraints if parents value their child's skills directly, as a consumption good.)
 :::
 
 ### Part (c): Direct investment for unconstrained families
